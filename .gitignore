@@ -1,0 +1,6 @@
+screens/_bak/
+share/cm-sarthi-rm/
+share/.vercel/
+.vercel/
+node_modules/
+*.backup-*.html

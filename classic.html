@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CM Sarthi · Raw Material</title>
+<style>
+/* CM Saarthi DS-02 · Dark tokens (from DESIGN.md) */
+:root{--page:#0A0C11;--l1:#141721;--l2:#1D202C;--l3:#262A38;--stroke:rgba(241,243,249,.04);
+--t100:#F1F3F9;--t80:rgba(241,243,249,.8);--t56:rgba(241,243,249,.56);--t40:rgba(241,243,249,.4);--t28:rgba(241,243,249,.28);
+--brand:#005EFF;--bD:#3B82F6;--bT:#93C5FD;--tint10:rgba(59,130,246,.1);--tint20:rgba(59,130,246,.2);
+--ok:#32D583;--okbg:rgba(50,213,131,.14);--warn:#FDB022;--warnbg:rgba(253,176,34,.14);--bad:#FF483B;--badbg:rgba(255,72,59,.14);--info:#60A5FA;--infobg:rgba(96,165,250,.14);
+--media:#0B0E13;--onTint:rgba(172,195,255,.04);--track:rgba(255,255,255,.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#05070B}
+html,body{height:100%;overflow:hidden}
+body{color:var(--t100);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;align-items:center}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.app{zoom:var(--k,1);flex:none;width:390px;height:844px;background:var(--page);position:relative;display:flex;flex-direction:column;overflow:hidden}
+/* app bar */
+.bar{height:56px;flex:none;padding:0 12px;display:flex;align-items:center;gap:4px;background:var(--page);z-index:5}
+.bar h1{font-size:20px;line-height:24px;font-weight:600;letter-spacing:-.4px;flex:1}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.ib svg{width:24px;height:24px}
+main{padding:16px 20px 16px;display:flex;flex-direction:column;gap:16px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;animation:in .35s ease both}
+main::-webkit-scrollbar{display:none}
+main>*{flex:none}
+main>.btn,.card>.btn,.scard>.btn{flex:none}
+.app:has(.bbar) main{padding-bottom:105px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{font-size:16px;line-height:24px;font-weight:600}
+.sub{font-size:12px;line-height:16px;color:var(--t56)}
+/* tiles (home) */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--l1);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-.4px;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .ico{width:88px;height:88px;border-radius:20px;background:var(--tint10);display:grid;place-items:center}
+.tile .ico{background:none}
+.tile .ico img{width:88px;height:88px;display:block}
+@keyframes float{50%{transform:translateY(-4px) rotate(-2deg)}}
+/* status card */
+.scard{--c:0,106,255;--a:.2;--s:58%;position:relative;background:linear-gradient(90deg,rgba(var(--c),var(--a)),rgba(var(--c),0) var(--s)),var(--l1);border-radius:16px;padding:16px 16px 16px 20px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.scard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:rgb(var(--c));border-radius:0 3px 3px 0}
+.t-ok{--c:50,213,131;--a:.24;--s:75%}.t-warn{--c:253,176,34;--a:.24;--s:75%}.t-bad{--c:255,72,59;--a:.24;--s:75%}
+.hd{display:flex;align-items:center;gap:8px}.hd .code{flex:1;font-size:12px;color:var(--t56)}
+.nm{font-size:16px;line-height:22px;font-weight:600}
+hr{border:0;border-top:1px solid var(--stroke)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.f label{display:block;font-size:12px;line-height:16px;font-weight:500;color:var(--t56)}.f b{font-size:14px;line-height:20px;font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 8px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-ok{background:var(--okbg);color:var(--ok)}.c-warn{background:var(--warnbg);color:var(--warn)}.c-bad{background:var(--badbg);color:var(--bad)}.c-info{background:var(--infobg);color:var(--info)}
+.card{background:var(--l1);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+/* tabs + fields */
+.tabs{display:flex;padding:4px;gap:4px;background:var(--l1);border-radius:12px;height:41px}
+.tabs button{flex:1;border-radius:8px;font-size:14px;font-weight:600;color:var(--t56);transition:background .2s}
+.tabs button.on{background:var(--brand);color:#fff}
+.fld{display:flex;flex-direction:column;gap:6px}.fld>label{font-size:14px;font-weight:500;color:var(--t80)}
+.inp{height:48px;border-radius:12px;background:var(--l1);padding:0 16px;color:var(--t100);font:inherit;font-size:14px;border:0;outline:0;width:100%}
+.inp:focus{box-shadow:0 0 0 2px var(--bD)}
+select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23848896' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+/* buttons */
+.bbar{position:absolute;bottom:0;left:0;right:0;background:var(--l1);padding:16px 20px 24px;display:flex;gap:12px;border-top:1px solid var(--stroke);z-index:6}
+.btn{height:48px;border-radius:12px;padding:0 20px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;flex:1;background:var(--l2);transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn.pri{background:var(--brand);color:#fff}.btn.ghost{background:var(--onTint)}.btn[disabled]{opacity:.4;pointer-events:none}
+.btn svg{width:20px;height:20px}
+/* scale scene */
+.sc{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 16px}
+.kpi{font-size:12px;font-weight:700;letter-spacing:.55px;text-transform:uppercase;color:var(--t56)}
+.scene{position:relative;width:318px;height:286px;max-width:100%;flex:none}
+.sack{position:absolute;left:99px;top:0;width:120px;height:132px;animation:drop 1s cubic-bezier(.3,1.4,.5,1) both}
+.sack.hover{animation:none;top:6px}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+.pan{position:absolute;left:59px;width:200px;height:12px;border-radius:6px;background:#7C879C;top:132px}
+.col{position:absolute;left:141px;width:36px;height:16px;background:#475067;top:144px}
+.pan.dip,.sack.dip{animation:dip .5s ease}
+@keyframes dip{40%{transform:translateY(6px)}}
+.body{position:absolute;left:34px;top:156px;width:250px;height:126px;border-radius:16px;background:var(--l2);padding:8px 12px}
+.body small{font-size:10px;line-height:14px;color:var(--t56)}
+.disp{margin-top:6px;height:54px;border-radius:10px;background:var(--media);display:flex;align-items:flex-end;justify-content:space-between;padding:0 14px 6px;font-variant-numeric:tabular-nums}
+.disp b{font-size:38px;line-height:46px;font-weight:600;transition:color .25s}
+.disp span{font-size:14px;color:var(--t56);padding-bottom:6px}
+.lamps{display:flex;gap:8px;margin-top:8px}
+.lamps i{flex:1;height:28px;border-radius:8px;background:var(--l3);color:var(--t40);font-style:normal;font-size:12px;font-weight:600;display:grid;place-items:center;transition:all .25s}
+.lamps i.on.lo{background:var(--warn);color:var(--page);box-shadow:0 0 14px rgba(253,176,34,.5)}
+.lamps i.on.ok{background:var(--ok);color:var(--page);box-shadow:0 0 14px rgba(50,213,131,.5)}
+.lamps i.on.hi{background:var(--bad);color:var(--page);box-shadow:0 0 14px rgba(255,72,59,.5)}
+.note{font-size:12px;line-height:16px;color:var(--t56);text-align:center}
+/* printer */
+.printer{position:relative;height:250px;background:var(--l1);border-radius:16px;overflow:hidden}
+.pbody{position:absolute;left:50%;top:24px;width:240px;height:84px;margin-left:-120px;border-radius:20px;background:var(--l3)}
+.led{position:absolute;right:20px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--ok);animation:blink .5s steps(2) infinite}
+.led.off{animation:none;opacity:.25}
+@keyframes blink{50%{opacity:.2}}
+.slot{position:absolute;left:50%;top:86px;width:204px;height:8px;margin-left:-102px;border-radius:4px;background:var(--media);z-index:2}
+.out{position:absolute;left:50%;top:94px;width:188px;height:156px;margin-left:-94px;overflow:hidden}
+.lbl{width:188px;background:#fff;color:#000;border-radius:0 0 8px 8px;padding:10px;animation:feed 2.2s steps(22) both;transform:translateY(-100%)}
+@keyframes feed{to{transform:translateY(-12px)}}
+/* label (physical) */
+.label{background:#fff;color:#000;border-radius:8px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:4px}
+.label .r{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.label .r span{font-size:12px;font-weight:400}
+.label p{font-size:12px;line-height:16px}.label .tag{text-align:center;font-size:14px;font-weight:600;letter-spacing:.3px}
+.label svg{width:100%;height:48px;display:block}
+.sweep{position:relative;overflow:hidden}
+/* bag cards in history */
+.bag .btn{height:40px;background:var(--onTint)}
+.bag .meta{font-size:12px;color:var(--t56)}
+/* dialog + toast */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:20;display:grid;place-items:center;animation:in .2s both}
+.dlg{width:min(350px,92vw);background:var(--l1);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:20px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.dlg h3{font-size:20px;line-height:24px;font-weight:600;letter-spacing:-.4px}.dlg p{font-size:14px;line-height:20px;color:var(--t80)}
+.dlg .row{display:flex;gap:12px}.dlg .btn{height:44px}
+.toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%);width:calc(100% - 40px);background:var(--l2);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:30;animation:toast 2.6s both}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,16px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.toast svg{width:20px;height:20px;color:var(--ok)}
+.demo{display:flex;gap:8px;align-items:center}.demo .btn{height:32px;font-size:12px;border-radius:8px;padding:0 10px}.demo .sub{white-space:nowrap}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--l3);border-top-color:var(--bD);animation:sp .8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* lists, notes, steps */
+.list{background:var(--l1);border-radius:16px;padding:4px 12px;display:flex;flex-direction:column}
+.lrow{display:flex;align-items:center;gap:8px;padding:12px 0;text-align:left;width:100%;border-top:1px solid var(--stroke)}
+.lrow:first-child{border-top:0}
+.lrow .m{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.lrow .m small{font-size:12px;line-height:16px;color:var(--t56)}.lrow .m b{font-size:14px;line-height:20px;font-weight:500}
+.lrow.sel{background:var(--tint10);border-radius:8px;padding:12px 8px;margin:2px -8px;width:calc(100% + 16px)}
+.lrow.sel .m small:first-child{color:var(--bT)}.lrow.dim{opacity:.56}
+.lrow svg{width:20px;height:20px;color:var(--t56);flex:none}
+.stp{display:flex;align-items:center;gap:8px;margin-top:4px}.stp b{flex:1;font-size:16px;line-height:24px;font-weight:600}
+.nt{border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:20px;color:var(--t80)}
+.nt b{font-size:12px;line-height:16px;font-weight:600}
+.nt.ok{background:var(--okbg)}.nt.ok b{color:var(--ok)}.nt.warn{background:var(--warnbg)}.nt.warn b{color:var(--warn)}.nt.bad{background:var(--badbg)}.nt.bad b{color:var(--bad)}.nt.info{background:var(--infobg)}.nt.info b{color:var(--info)}
+.row2{display:flex;align-items:center;gap:8px}.row2>*:first-child{flex:1}
+.btn.dan{background:var(--badbg);color:var(--bad)}
+.btn.sm{height:40px}
+.bar2{height:6px;border-radius:3px;background:var(--track);position:relative;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--bD);border-radius:3px;transition:width .6s}
+.hint{font-size:12px;line-height:16px;color:var(--t56)}
+.hid{display:none!important}
+/* camera + animated barcode scan */
+.cam{background:var(--media);border-radius:16px;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 24px;text-align:center;font-size:14px;color:var(--t80)}
+.frame{width:220px;height:130px;border-radius:20px;border:4px solid var(--bD);display:grid;place-items:center;position:relative;transition:border-color .25s}
+.frame .lb{background:#fff;border-radius:8px;width:176px;height:96px;padding:10px 8px;color:#000;font-size:12px;font-weight:600;text-align:center;display:flex;flex-direction:column;gap:2px}
+.frame .lb svg{height:54px;width:100%}
+.laser{position:absolute;left:8px;right:8px;height:3px;background:var(--bad);box-shadow:0 0 12px 2px rgba(255,72,59,.7);top:14px;opacity:0}
+.frame.scan .laser{opacity:1;animation:sweep 1.1s ease-in-out 2}
+@keyframes sweep{0%,100%{top:14px}50%{top:108px}}
+.frame.ok{border-color:var(--ok)}
+.tick{width:48px;height:48px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:var(--page);animation:pop .4s both}
+.tick svg{width:28px;height:28px}
+/* blocks (dark page + soft red) */
+.block{position:absolute;inset:0;z-index:15;background:linear-gradient(180deg,rgba(255,72,59,.34),rgba(255,72,59,0) 62%),var(--page);display:flex;flex-direction:column;animation:in .25s both}
+.block .bd{flex:1;padding:96px 24px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.block .x{width:72px;height:72px;border-radius:50%;background:rgba(255,72,59,.18);border:1.5px solid rgba(255,72,59,.5);display:grid;place-items:center;color:var(--bad)}
+.block .x svg{width:36px;height:36px}.block h2{font-size:24px;line-height:32px;letter-spacing:-.35px}
+.block p{font-size:14px;line-height:20px;color:var(--t80)}
+.block .tag{background:var(--badbg);color:var(--bad);font-size:12px;font-weight:700;letter-spacing:.55px;border-radius:99px;padding:2px 10px;line-height:20px}
+.block .dt{width:100%;background:var(--badbg);border-radius:12px;padding:12px 16px 12px 20px;text-align:left;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.block .dt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--bad)}
+.block .dt label{display:block;font-size:12px;color:var(--t56)}.block .dt b{font-size:16px;font-weight:600}
+.block .bbar{position:static;background:var(--l1)}.block .btn{background:var(--badbg);color:var(--bad)}
+/* timeline (step + events) */
+.tl{display:flex;flex-direction:column}.ev{display:flex;gap:16px}.rail{width:12px;display:flex;flex-direction:column;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--c);position:relative;flex:none}.dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--c)}
+.rail i{flex:1;width:1.5px;background:var(--stroke)}.ev .b{flex:1;padding-bottom:20px;display:flex;flex-direction:column;gap:4px}.ev:last-child .b{padding-bottom:0}
+.ev .t1{display:flex;gap:8px}.ev .t1 b{flex:1;font-size:16px;line-height:22px;font-weight:600}.ev .t1 span{font-size:12px;color:var(--t56)}
+.ev .by{font-size:14px;color:var(--t56)}.ev .tx{font-size:14px;line-height:20px}
+.rs{border-radius:8px;padding:10px 14px 10px 17px;font-size:14px;line-height:20px;position:relative;overflow:hidden;margin-top:4px}
+.rs::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.cnt{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;background:var(--warnbg);color:var(--warn);font-size:12px;font-weight:600}.cnt::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+/* kpi + gauges */
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kp>div{background:var(--l1);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.kp label{font-size:12px;font-weight:500;color:var(--t56)}.kp b{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.35px}.kp small{font-size:12px;color:var(--t56);min-height:16px}
+.gau{position:relative;height:22px;border-radius:11px;background:var(--l2);margin-top:6px}
+.gau .rng{position:absolute;top:6px;height:10px;border-radius:5px;opacity:.35}.gau .dotc{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;margin-left:-7px;box-shadow:0 0 0 2px var(--l1)}
+.gau .mid{position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:var(--t40)}.gau .fillb{position:absolute;left:0;top:4px;height:14px;border-radius:7px}.gau .plan{position:absolute;top:0;bottom:0;width:2px;background:var(--info)}
+.gau .odd{position:absolute;top:7.5px;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--t56);margin-left:-3.5px}
+.bp{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:center;padding:6px 0}.bp .lb2{font-size:12px;line-height:16px}.bp .lb2 small{display:block;font-size:10px;color:var(--t56)}
+.pw{position:relative;height:28px;background:var(--l2);border-radius:6px}.pw .bx{position:absolute;top:5px;height:18px;background:var(--tint20);border-radius:4px}.pw .md{position:absolute;top:3px;height:22px;width:2px;background:var(--bT)}.pw .wh{position:absolute;top:13px;height:2px;background:var(--t56)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:10px;color:var(--t56)}
+.seg2{display:flex;background:var(--l2);padding:3px;border-radius:12px;gap:2px}.seg2 button{width:32px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--t56)}.seg2 button.on{background:var(--brand);color:#fff}
+.tsw{width:44px;height:24px;border-radius:99px;background:var(--brand);position:relative}.tsw::after{content:"";position:absolute;right:2px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff}
+.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+
+/* one item at a time: select / skip */
+.tf{animation:tfIn .28s cubic-bezier(.2,.8,.2,1)}
+.tf.out{animation:tfOut .2s ease-in forwards}
+.tf.yes{animation:tfYes .4s ease forwards}
+@keyframes tfIn{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
+@keyframes tfOut{to{opacity:0;transform:translateX(-60px)}}
+@keyframes tfYes{40%{transform:scale(1.03);box-shadow:0 0 0 2px var(--ok)}100%{transform:scale(1);box-shadow:0 0 0 2px var(--ok)}}
+.tfrow{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--l1);text-align:left}
+.tfrow .m{flex:1;display:flex;flex-direction:column;gap:2px}
+.tfrow small{color:var(--t56,#8C91A1);font-size:12px}
+.tfrow b{font-size:15px}
+.rm{width:28px;height:28px;border:0;border-radius:12px;background:rgba(255,72,59,.14);position:relative;cursor:pointer;flex:none}
+.rm::before{content:'';position:absolute;left:8px;top:12.5px;width:12px;height:3px;border-radius:2px;background:#FF483B}
+.rm::after{content:'';position:absolute;inset:-8px}
+.link{background:none;border:0;color:var(--brand-text,#5B9BFF);font:inherit;font-size:14px;padding:8px;cursor:pointer;flex:none}
+#goPrint{display:none} /* label prints by itself when weight is OK */
+.rwrap{position:relative;flex:none}.rwrap .scard .hd{padding-right:40px}.dl{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:12px;background:none;color:#ACC3FF;cursor:pointer}
+.tfrow[data-a]{cursor:pointer}.tfrow.on{box-shadow:inset 0 0 0 2px #005EFF}.tfrow.on b::before{content:"¹3  ";color:#5B9BFF}
+.pipe{fill:none;stroke:#3A4052;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 8}.pipe.on{stroke:#005EFF;stroke-width:6;stroke-dasharray:none}
+.flow{fill:none;stroke:#9FC2FF;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 14;animation:flow .8s linear infinite}@keyframes flow{to{stroke-dashoffset:-16}}
+.liq{transform-origin:230px 306px;animation:fill 1s cubic-bezier(.2,.8,.2,1)}@keyframes fill{from{transform:scaleY(0)}}
+.steps8{display:flex;gap:4px;flex:none}.steps8 i{flex:1;height:6px;border-radius:3px;background:var(--l3)}.steps8 .done{background:var(--ok)}.steps8 .now{background:#005EFF}
+.paste{position:relative;flex:none;height:420px;border-radius:16px;background:var(--l1);overflow:hidden}.paste .bag{position:absolute;inset:0;width:100%;height:100%;animation:squash .5s ease 1.55s}
+.paste .slotbox{position:absolute;left:calc(50% - 70px);top:190px;width:140px;height:80px;border-radius:8px;border:2px dashed #005EFF;animation:fadeout .2s linear 1.5s forwards}
+.paste .sticker{position:absolute;left:calc(50% - 70px);top:190px;width:140px;height:80px;border-radius:8px;background:#fff;color:#000;padding:8px 12px;text-align:center;font-size:11px;animation:peel 1.6s cubic-bezier(.4,.1,.2,1) both}
+.paste .sticker .bc{height:40px}.paste .sticker .bc svg{width:100%;height:100%}
+.paste .press{position:absolute;left:calc(50% - 60px);top:170px;width:120px;height:120px;border-radius:50%;border:3px solid #5B9BFF;opacity:0;animation:ripple .6s ease-out 1.6s}
+.paste .done-tick{position:absolute;left:calc(50% + 52px);top:168px;width:44px;height:44px;border-radius:50%;background:var(--ok);color:#0A0C11;display:grid;place-items:center;transform:scale(0);animation:tickin .35s cubic-bezier(.2,1.6,.4,1) 2.1s forwards}
+@keyframes peel{0%{transform:translate(70px,-230px) rotate(18deg) scale(.9);opacity:0}15%{opacity:1}55%{transform:translate(24px,-70px) rotate(8deg) scale(1.12);filter:drop-shadow(0 18px 14px rgba(0,0,0,.45))}88%{transform:translate(0,0) rotate(0) scale(1.04)}94%{transform:scale(.96,.92)}100%{transform:none}}
+@keyframes squash{40%{transform:scale(1.015,.985)}}@keyframes fadeout{to{opacity:0}}@keyframes ripple{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}@keyframes tickin{to{transform:scale(1)}}
+.m3d{flex:none;width:100%;display:grid;place-items:center;color:#8C91A1;font-size:12px}.m3d canvas{display:block}.lv-main{height:300px}.lv-small{height:150px}
+.lv-fill{display:flex;align-items:baseline;gap:8px;justify-content:center}.lv-fill b{font-size:32px}
+.lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lv-tile{background:var(--l2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.lv-tile small{font-size:12px;color:#8C91A1}.lv-tile b{font-size:18px}.lv-tile i{font-style:normal;font-size:12px;color:#8C91A1;margin-left:4px}
+.lv-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;flex:none}.lv-side .card{padding:12px;gap:8px}
+.plant{position:relative;width:350px;height:580px;flex:none;border-radius:16px;background:radial-gradient(120% 60% at 50% 20%,#17203a 0%,#0f1320 70%)}
+.plant>div{z-index:1}.pl-read{position:absolute;background:rgba(29,32,44,.92);border-radius:10px;padding:5px 7px;margin:0 1px}.pl-read small{display:block;font-size:10px;color:#8C91A1}.pl-read b{font-size:13px}.pl-read i{font-style:normal;font-size:10px;color:#8C91A1;margin-left:2px}
+.pl-rm{background:#1D202C;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center}.pl-rm b{font-size:11px}.pl-rm span{font-size:10px;color:#8C91A1}
+.pl-label,.pl-sub{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.35}.pl-label b{font-size:11px;white-space:nowrap}.pl-label span{font-size:10px;color:var(--ok)}.pl-sub span{font-size:10px;color:#8C91A1;white-space:nowrap;background:#121828;padding:0 4px}
+.pl-eq img{width:100%;height:100%;object-fit:contain}
+.lv-main-one{overflow:hidden!important;gap:10px!important}
+.pl-big{display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.9)}.pl-big b{font-size:34px;line-height:1.1}.pl-big span{font-size:11px}
+.pl-rm.ic{flex-direction:row;gap:8px}.pl-rm.ic img{height:30px;width:auto;max-width:52px;object-fit:contain}.pl-rm.ic div{display:flex;flex-direction:column;align-items:flex-start}
+.whichbag{display:flex;gap:12px;align-items:center;background:rgba(0,94,255,.14);border:2px solid #005EFF;border-radius:14px;padding:12px;flex:none}.whichbag div{display:flex;flex-direction:column}.whichbag small{font-size:12px;color:#8C91A1}.whichbag b{font-size:15px}
+.bagcam{position:relative;flex:none;height:320px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2a2f3c,#07090d 75%)}
+.bagcam .c{position:absolute;width:44px;height:44px;border:5px solid #3B82F6;z-index:3}.bagcam .tl{left:40px;top:30px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.bagcam .tr{right:40px;top:30px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}.bagcam .bl{left:40px;bottom:44px;border-right:0;border-top:0;border-radius:0 0 0 12px}.bagcam .br{right:40px;bottom:44px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.mbag{position:absolute;left:50%;top:40px;width:200px;margin-left:-100px;animation:bagin 3.2s cubic-bezier(.3,.8,.3,1) infinite}.mbag svg{width:200px;height:230px;display:block}.mlabel{position:absolute;left:34px;top:92px;width:132px;background:#fff;color:#000;border-radius:6px;padding:6px 8px;text-align:center;font-size:11px}.mlabel>svg{width:100%!important;height:38px!important}
+.bagcam .sweep{position:absolute;left:44px;right:44px;height:3px;background:#FF3B30;box-shadow:0 0 14px 4px rgba(255,59,48,.45);z-index:2;animation:sweepb 3.2s ease-in-out infinite}
+@keyframes bagin{0%{transform:translate(-260px,30px) rotate(-14deg) scale(.8)}35%{transform:translate(14px,-4px) rotate(5deg) scale(1.03)}48%{transform:translate(-6px,2px) rotate(-3deg)}60%,88%{transform:none}100%{transform:translate(260px,20px) rotate(12deg) scale(.85)}}
+@keyframes sweepb{0%,55%{top:130px;opacity:0}60%{top:130px;opacity:1}72%{top:190px;opacity:1}84%{top:135px;opacity:1}88%,100%{opacity:0}}
+.bagcap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:#C3C7D4}
+.bagtick{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-50px 0 0 -34px;border-radius:50%;background:var(--ok);color:#0A0C11;display:grid;place-items:center;transform:scale(0);z-index:4}
+.bagcam.scan .mbag{animation:settle .5s ease forwards}.bagcam.scan .sweep{animation:sweepfast .7s ease-in-out infinite}@keyframes settle{to{transform:none}}@keyframes sweepfast{0%,100%{top:130px;opacity:1}50%{top:195px;opacity:1}}
+.bagcam.ok .mbag{animation:none}.bagcam.ok .sweep{display:none}.bagcam.ok .c{border-color:var(--ok)}.bagcam.ok .bagtick{transform:scale(1);transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const I={
+ back:'<path d="m12 19-7-7 7-7M19 12H5"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',print:'<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/>',
+ check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'};
+const ic=(n,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* Code 128 (B) */
+const PT="212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112".split(' ');
+function barcode(tag){const v=[...tag].map(c=>c.charCodeAt(0)-32),codes=[104,...v,(104+v.reduce((a,x,i)=>a+x*(i+1),0))%103,106];let x=10,r='';for(const c of codes)[...PT[c]].forEach((d,i)=>{if(i%2===0)r+=`<rect x="${x}" y="0" width="${d}" height="40"/>`;x+=+d});return `<svg viewBox="0 0 ${x+10} 40" preserveAspectRatio="none" shape-rendering="crispEdges" fill="#000">${r}</svg>`}
+/* ---------- state ---------- */
+const RM={name:'Eusolex T AVO',code:'1000000089',pack:'50.000 kg',lo:49.9,hi:50.1};
+const S={s:'home',tab:'weigh',lot:'AR2611-T3',tag:'R010000141',scen:'ok',net:50.012,
+ bags:[{tag:'R010000140',nm:'Eusolex T AVO',st:'QC pending',tone:'warn',lot:'AR2611-T2',orig:'50.000',rem:'50.000',when:'01-12-2026 09:10'},
+       {tag:'R010000139',nm:'Parsol EHT',st:'Full',tone:'ok',lot:'AR261120',orig:'25.000',rem:'25.000',when:'30-11-2026 11:57'},
+       {tag:'R010000138',nm:'Parsol 340 (Octocrylene)',st:'In use',tone:'info',lot:'AR261119',orig:'200.000',rem:'199.890',when:'30-11-2026 11:54'}]};
+const kg=n=>n.toFixed(3);
+let run=0;
+function go(s,o={}){const noH=o.noHist;delete o.noHist;if(!noH&&S.s&&S.s!==s)H.push(S.s);Object.assign(S,o);S.s=s;run++;render();window.scrollTo(0,0)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.innerHTML=ic('check',20)+t;$('#app').appendChild(d);setTimeout(()=>d.remove(),2700)}
+const bar=(t,back)=>`<div class="bar"><button class="ib" data-a="${back||''}" aria-label="${back?'Back':'Menu'}">${ic(back?'back':'menu')}</button><h1>${t}</h1></div>`;
+const f=(l,v)=>`<div class="f"><label>${l}</label><b>${v}</b></div>`;
+/* ---------- 3D-style icons (SVG) ---------- */
+const ICO={
+ scale:`<svg viewBox="0 0 64 64"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><ellipse cx="32" cy="58" rx="22" ry="3" fill="#000" opacity=".25"/><path d="M14 38h36l4 14H10z" fill="url(#g1)"/><rect x="8" y="34" width="48" height="6" rx="3" fill="#C7CEDB"/><rect x="20" y="44" width="24" height="7" rx="2" fill="#0B1220"/><rect x="22" y="46" width="12" height="3" rx="1" fill="#32D583"/><path d="M22 12q10-6 20 0l3 22H19z" fill="#F1F3F9"/><path d="M26 11q6 2 12 0" stroke="#FDB022" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+ box:`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="58" rx="22" ry="3" fill="#000" opacity=".25"/><path d="M8 28l24-8 24 8v24H8z" fill="#FDB022"/><path d="M8 28l24 8 24-8-6-8-18 6-18-6z" fill="#F59E0B"/><rect x="27" y="36" width="10" height="16" fill="#3B82F6" opacity=".9"/><rect x="14" y="40" width="12" height="8" rx="1.5" fill="#fff"/><path d="M16 42v4M19 42v4M22 42v4" stroke="#000" stroke-width="1.2"/><path d="M18 22l14-12 14 12z" fill="#F1F3F9"/><circle cx="48" cy="46" r="6" fill="#32D583"/><path d="m45 46 2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+ mixer:`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="60" rx="20" ry="3" fill="#000" opacity=".25"/><rect x="25" y="4" width="14" height="12" rx="3" fill="#2563EB"/><rect x="30" y="14" width="4" height="14" fill="#C7CEDB"/><path d="M14 26q18-8 36 0v22q-18 8-36 0z" fill="#D5DAE6"/><path d="M14 26q18 8 36 0" stroke="#9AA4B6" stroke-width="2" fill="none"/><rect x="20" y="30" width="6" height="14" rx="3" fill="#fff" opacity=".5"/><circle cx="52" cy="36" r="6" fill="#FF6F15"/><circle cx="52" cy="36" r="2" fill="#7C2D12"/><rect x="18" y="50" width="5" height="9" fill="#2563EB"/><rect x="41" y="50" width="5" height="9" fill="#2563EB"/><circle cx="12" cy="30" r="3" fill="#FF483B"/></svg>`,
+ chart:`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="58" rx="24" ry="3" fill="#000" opacity=".25"/><rect x="6" y="48" width="52" height="8" rx="4" fill="#2563EB"/><rect x="10" y="30" width="9" height="20" rx="4" fill="#3B82F6"/><rect x="22" y="24" width="9" height="26" rx="4" fill="#32D583"/><rect x="34" y="18" width="9" height="32" rx="4" fill="#FDB022"/><rect x="46" y="10" width="9" height="40" rx="4" fill="#9B6BFF"/><path d="M8 24q18-4 34-14" stroke="#32D583" stroke-width="3" fill="none" stroke-linecap="round"/><path d="m36 8 7 1-3 6" stroke="#32D583" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ clip:`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="60" rx="18" ry="3" fill="#000" opacity=".25"/><rect x="10" y="8" width="38" height="48" rx="7" fill="#FF6F15"/><rect x="15" y="14" width="28" height="38" rx="4" fill="#F1F3F9"/><rect x="22" y="4" width="14" height="9" rx="4" fill="#9B6BFF"/><circle cx="23" cy="24" r="4" fill="#32D583"/><path d="m21 24 2 2 3-4" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="23" cy="36" r="4" fill="#FF483B"/><path d="M26 24h12M26 36h12M26 45h10" stroke="#B8C0D0" stroke-width="2.5" stroke-linecap="round"/><path d="M45 38h10l-3 8v10a3 3 0 0 1-6 0V46z" fill="#3B82F6"/></svg>`};
+/* ---------- screens ---------- */
+const V={
+home(){return bar('Raw Material')+`<main><div class="tiles">${[['RM Inward','scale'],['RM Dispensing','box'],['Batch Preparation','mixer'],['Batch Analytics','chart'],['Batch Reporting','clip']].map(([n,i])=>`<button class="tile" data-a="tile" data-v="${n}"><span class="ico">${ICO[i]}</span>${n}</button>`).join('')}</div></main>`},
+weigh(){const tabs=`<div class="tabs"><button class="on">Weigh</button><button data-a="hist">History</button></div>`;
+ return bar('RM Inward','home')+`<main>${tabs}<div class="fld"><label>Raw material</label><select class="inp"><option>${RM.name} · ${RM.code}</option></select></div>
+ <div class="fld"><label>Lot code</label><input class="inp" id="lot" value="${S.lot}" autocomplete="off"></div>
+ <div class="scard t-ok"><div class="hd"><span class="code">${RM.code}</span><span class="chip c-ok">Approved lot</span></div><div class="nm">${RM.name}</div><hr><div class="grid2">${f('Standard pack',RM.pack)}${f('Limits','49.900 – 50.100 kg')}${f('Expiry','31-08-2027')}${f('QC status','Approved')}</div></div></main><div class="bbar"><button class="btn pri" data-a="set">Set on scale</button></div>`},
+hist(){const tabs=`<div class="tabs"><button data-a="weighTab">Weigh</button><button class="on">History</button></div>`,flt=S.hf||'All';
+  const st=b=>b.st==='QC pending'?'Incomplete':b.st,rows=S.bags.filter(b=>flt==='All'||st(b)===flt);
+  const sbtn=`<button class="ib" data-a="hSearch" aria-label="Search" style="margin-left:auto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>`;
+  return bar('RM Inward','home').replace('</h1>','</h1>'+sbtn)+`<main>${S.hs?'<input class="inp" id="hq" placeholder="Search tag, RM or lot" autocomplete="off" style="flex:none">':''}${tabs}${tabsH([['All','All'],['Full','Full'],['In use','In use'],['Incomplete','Incomplete']],flt,'hFilter')}${rows.map(b=>`<div class="scard bag t-${b.tone==='info'?'':b.tone}"><div class="hd"><span class="code">${b.tag}</span><span class="chip c-${b.tone}">${st(b)}</span></div><div class="nm">${b.nm}</div><hr><div class="grid2">${f('Lot',b.lot)}${f('Net weight',b.orig+' kg')}${f('Weighed at',b.when)}</div><button class="btn" data-a="reprint" data-v="${b.tag}">${ic('print',20)}Reprint label</button></div>`).join('')||'<p class="hint" style="text-align:center;padding:40px 0">No bulk bags match</p>'}</main>`},
+scale(){const sc=S.scen;return bar('RM Inward','weigh')+`<main>
+ <div class="scard"><div class="hd"><span class="code">Active on scale SW40-01</span><span class="chip c-info">RAW MATERIAL</span></div><div class="nm">${RM.name} · ${S.lot}</div><hr><div class="grid2">${f('Target pack',RM.pack)}${f('Limits','49.900 – 50.100 kg')}</div></div>
+ <div class="card sc"><div class="kpi">SW40-01 · place the bag</div>
+  <div class="scene"><svg class="sack ${sc?'':'hover'}" id="sack" viewBox="0 0 300 330"><path d="M62 30Q150 12 238 30L252 62Q284 190 270 306Q268 326 244 328L56 328Q32 326 30 306Q16 190 48 62Z" fill="#DDE1EA"/><path d="M62 30Q150 12 238 30L252 62Q150 48 48 62Z" fill="#C3C9D6"/><rect x="66" y="140" width="168" height="108" rx="12" fill="#fff"/><rect x="92" y="172" width="116" height="14" rx="7" fill="#C3C9D6"/><rect x="108" y="200" width="84" height="10" rx="5" fill="#DDE1EA"/></svg>
+   <div class="pan" id="pan"></div><div class="col"></div>
+   <div class="body"><small>SW40 · RAW MATERIAL</small><div class="disp"><b id="num">0.000</b><span>kg</span></div><div class="lamps"><i class="lo" id="lLo">LOW</i><i class="ok" id="lOk">OK</i><i class="hi" id="lHi">HIGH</i></div></div></div>
+  <span class="chip c-info" id="st"><span class="spin"></span>Waiting for the scale…</span><p class="note" id="msg">${sc?'Weighing…':'Place the bag on the scale, or tap a demo weight below.'}</p></div>
+ <div class="demo"><span class="sub">Demo</span><button class="btn" data-a="sim" data-v="low">Too little</button><button class="btn" data-a="sim" data-v="ok">Within limits</button><button class="btn" data-a="sim" data-v="high">Too much</button></div></main><div class="bbar"><button class="btn pri" id="chRM" data-a="weigh">Change RM</button><button class="btn pri" id="goPrint" data-a="print" disabled>Print label</button></div>`},
+print(){return bar('RM Inward')+`<main><div class="printer"><div class="pbody"><div class="led" id="led"></div></div><div class="slot"></div><div class="out"><div class="lbl"><div style="font-size:12px;font-weight:600">EUSOLEX T AVO</div><div style="height:40px;margin-top:8px">${barcode(S.tag)}</div></div></div></div>
+ <h2 style="text-align:center">Printing label…</h2><p class="note">${RM.name} · ${kg(S.net)} kg · ${S.tag}</p></main>`},
+done(){return bar('RM Inward','home')+`<main><div class="scard t-ok pop"><div class="hd"><span class="code">${S.tag}</span><span class="chip c-ok">OK</span></div><div class="nm">${RM.name}</div><hr><div class="grid2">${f('Lot',S.lot)}${f('Net',kg(S.net)+' kg')}${f('Gross',kg(S.net+.12)+' kg')}${f('Tare','0.120 kg')}${f('Weighed','02-12-2026 09:42')}${f('Operator','Ravi Kumar')}${f('Scale','SW40-01')}${f('Result','OK')}</div></div>
+ <div class="card"><div class="hd"><h2 style="flex:1">Bulk-bag label</h2><span class="sub">50 × 30 mm</span></div>${lab()}</div></main><div class="bbar"><button class="btn" data-a="reprint" data-v="${S.tag}">${ic('print',20)}Reprint label</button><button class="btn pri" data-a="next">Weigh next bag</button></div>`}};
+const lab=()=>`<div class="label"><div class="r">EUSOLEX T AVO<span>${RM.code}</span></div><p>Lot: ${S.lot}</p><p>Net: ${kg(S.net)} kg &nbsp; 02-12-2026 09:42</p>${barcode(S.tag)}<div class="tag">${S.tag}</div></div>`;
+/* ================= shared data model (all roles) ================= */
+const D0=new Date();const at=(h,m,dd=0)=>{const d=new Date(D0);d.setDate(d.getDate()+dd);d.setHours(h,m,0,0);return d};
+const p2=n=>String(n).padStart(2,'0'),hm=d=>p2(d.getHours())+':'+p2(d.getMinutes()),dmy=d=>p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear(),dt=d=>dmy(d)+' '+hm(d);
+const kgs=(n,d=3)=>(+n).toFixed(d)+' kg';
+Object.assign(I,{chev:'<path d="m9 18 6-6-6-6"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',undo:'<path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 7v10M12 7v10M16 7v10"/>',chart:'<path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',down:'<path d="m6 9 6 6 6-6"/>',pen:'<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>'});
+const RMN={'1000000153':'Natrlquest E30','1000000006':'Allantoin','1000000207':'Sepinov EMT-10','1000000224':'Solagum AX','1000000221':'Hybloom Sodium Hyaluronate','1000000079':'Dub Helioptima','1000000248':'Vitamin F Forte','1000000076':'D-Panthenol Care','1000000091':'Finester CC 8010','1000000332':'Parsol 340 (Octocrylene)','1000000087':'Eusolex 9020','1000000346':'Parsol EHT','1000000149':'Montanov 202','1000000015':'Arlacel 165 FL TH','1000000089':'Eusolex T AVO','1000000127':'Isododecane','1000000247':'Vitamin E Acetate','1000000157':'Niacinamide IP','1000000030':'NaturoBG 1,3 Butylene Glycol','1000000090':'Euxyl PE 9010'};
+const PK={'1000000153':25,'1000000006':25,'1000000207':25,'1000000224':25,'1000000221':1,'1000000079':180,'1000000248':1,'1000000076':1,'1000000091':180,'1000000332':200,'1000000087':100,'1000000346':25,'1000000149':100,'1000000015':25,'1000000089':50,'1000000127':150,'1000000247':25,'1000000157':50,'1000000030':200,'1000000090':25};
+const BMR=[['1.a',1,'1000000153',2],['1.b',1,'1000000006',2],['1.c',1,'1000000207',1,'Partial qty'],['1.d',1,'1000000224',4.96],['1.e',1,'1000000221',.04],['2.a',2,'1000000079',100],['2.b',2,'1000000248',.4],['2.c',2,'1000000076',.04],['2.d',2,'1000000091',40],['2.e',2,'1000000332',200],['2.f',2,'1000000087',60],['2.g',2,'1000000346',20],['2.h',2,'1000000149',60],['2.i',2,'1000000015',20],['4.a',4,'1000000207',2,'Remaining qty'],['4.b',4,'1000000089',40],['6.a',6,'1000000127',60],['6.b',6,'1000000247',2],['7.a',7,'1000000157',40],['8.a',8,'1000000030',20],['8.b',8,'1000000090',22]].map(([id,step,rm,qty,note])=>({id,step,rm,qty,note}));
+const STEPS=[{s:1,name:'Aqueous phase',eq:'MV-01 Mfg vessel',plan:30,water:'Charge 1196.36 kg DM water first, heat to 85 °C (metered, not dispensed)'},{s:2,name:'Oil phase',eq:'WV-01 Wax vessel',plan:60},{s:4,name:'Addition to mfg vessel',eq:'MV-01 Mfg vessel',plan:20},{s:6,name:'Remaining material',eq:'MV-01 Mfg vessel',plan:10,water:'Add below 50 °C'},{s:7,name:'Side phase',eq:'WV-01 Wax vessel',plan:15,water:'Premix with 100 kg Normal UV water (metered, not dispensed)'},{s:8,name:'Further processing',eq:'MV-01 Mfg vessel',plan:30,water:'Add below 35 °C'}];
+const tolOf=l=>l.qty<1?.001:+(l.qty*.002).toFixed(3);
+const tolTxt=l=>{const t=tolOf(l);return t<1?'± '+Math.round(t*1000)+' g':'± '+t.toFixed(3)+' kg'};
+const line=id=>BMR.find(l=>l.id===id),stepOf=s=>STEPS.find(x=>x.s===s);
+/* bulk bags */
+const PB={};Object.keys(PK).forEach((rm,i)=>{const tag='R01'+String(301+i).padStart(7,'0');PB[tag]={tag,rm,lot:'AR2611'+p2(i+1),orig:PK[rm],rem:PK[rm],exp:'2027-10-31',qc:'Approved',at:at(11,i*3,-2)}});
+PB.R010000138={tag:'R010000138',rm:'1000000332',lot:'AR261119',orig:200,rem:199.89,exp:'2027-10-31',qc:'Approved',at:at(11,54,-3)};
+PB.R010000153={tag:'R010000153',rm:'1000000332',lot:'AR261121',orig:200,rem:200,exp:'2027-10-31',qc:'Approved',at:at(12,2,-3)};
+PB.R010000140={tag:'R010000140',rm:'1000000089',lot:'AR2611-T2',orig:50,rem:50,exp:'2027-08-31',qc:'QC pending',at:at(9,10,-1)};
+PB.R010000099={tag:'R010000099',rm:'1000000089',lot:'AR261003',orig:12.5,rem:12.5,exp:'2026-10-01',qc:'Approved',at:at(9,0,-30)};
+const bagsOf=rm=>Object.values(PB).filter(b=>b.rm===rm).sort((a,b)=>a.at-b.at);
+const expired=b=>new Date(b.exp+'T23:59')<D0;
+const bagIssue=b=>b.qc!=='Approved'?b.qc:expired(b)?'Expired':b.rem<=0?'Empty':'';
+const usable=b=>!bagIssue(b);
+const pst=b=>b.rem<=0?['info','Empty']:b.rem>=b.orig?['ok','Full']:['info','In use'];
+/* small bags + batches */
+const CB={};let cseq=224;
+function mkChild(l,batch,net,parents,when){const tag='R01'+String(cseq++).padStart(7,'0');CB[tag]={tag,line:l.id,batch,rm:l.rm,net,lot:parents.map(p=>PB[p.tag].lot).join(' + '),parents,by:'Sunita Devi',at:when,added:null,target:l.qty};return tag}
+const BT={B260491:{no:'B260491',date:at(6,0),disp:{},esc:{}},B260492:{no:'B260492',date:at(7,30),disp:{},esc:{}}};
+BMR.slice(0,5).concat([BMR[5]]).forEach((l,i)=>{const b=bagsOf(l.rm).find(usable);const net=+(l.qty+(i%2?-1:1)*tolOf(l)*.3).toFixed(3);const tag=mkChild(l,'B260491',net,[{tag:b.tag,take:net}],at(5,30+4*i));BT.B260491.disp[l.id]=tag;b.rem=+(b.rem-net).toFixed(3);if(i<3)CB[tag].added={at:at(6,32+4*i),by:'Amit Singh'}});
+const kids=no=>Object.values(CB).filter(c=>c.batch===no);
+const dispN=no=>Object.keys(BT[no].disp).length,addedN=no=>kids(no).filter(c=>c.added).length;
+const nextBatch=()=>{let n=260493;while(BT['B'+n])n++;return 'B'+n};
+const stepTimes=no=>STEPS.map(X=>{const ls=BMR.filter(l=>l.step===X.s),t=kids(no).filter(c=>c.added&&line(c.line).step===X.s).map(c=>c.added.at).sort((a,b)=>a-b);return {s:X.s,n:ls.length,ticks:t,start:t[0]||null,end:t.length===ls.length?t[t.length-1]:null,done:t.length===ls.length}});
+const mins=ms=>Math.round(ms/60000);
+/* markup helpers */
+const chipH=(t,x)=>`<span class="chip c-${t}">${x}</span>`;
+const scardH=o=>`<div class="scard ${o.tone?'t-'+o.tone:''}"><div class="hd"><span class="code">${o.code}</span>${o.chip?chipH(...o.chip):''}</div><div class="nm">${o.name}</div>${o.sub?`<div class="hint">${o.sub}</div>`:''}${o.f?`<hr><div class="grid2">${o.f.map(([l,v])=>f(l,v)).join('')}</div>`:''}${o.more||''}</div>`;
+const lrow=o=>`<button class="lrow ${o.sel?'sel':''} ${o.dim?'dim':''}" ${o.a?`data-a="${o.a}" data-v="${o.v||''}"`:'disabled'}><span class="m"><small>${o.code}</small><b>${o.name}</b>${o.sub?`<small>${o.sub}</small>`:''}</span>${o.chip?chipH(...o.chip):''}${o.chev?ic('chev',20):''}</button>`;
+const tabsH=(items,act,a)=>`<div class="tabs">${items.map(([k,l])=>`<button class="${k===act?'on':''}" data-a="${a}" data-v="${k}">${l}</button>`).join('')}</div>`;
+const noteH=(t,title,text)=>`<div class="nt ${t}"><b>${title}</b>${text}</div>`;
+const btnH=(l,c,a,v,dis,id)=>`<button class="btn ${c||''}" ${id?`id="${id}"`:''} data-a="${a}" data-v="${v||''}" ${dis?'disabled':''}>${l}</button>`;
+const bbarH=b=>`<div class="bbar">${b.join('')}</div>`;
+const secH=(a,b)=>`<div class="row2"><h2>${a}</h2><span class="hint">${b||''}</span></div>`;
+const camH=(tag,st,cap)=>`<div class="cam"><div class="frame ${st||''}" id="frame"><div class="lb"><span>${tag}</span>${barcode(tag)}</div><i class="laser"></i></div>${st==='ok'?`<div class="tick">${ic('check',28)}</div>`:''}<span>${cap}</span></div>`;
+const barH=(t,back,tr)=>`<div class="bar"><button class="ib" data-a="${back?'back':''}">${ic(back?'back':'menu')}</button><h1>${t}</h1>${tr||''}</div>`;
+function blockH(title,msg,rows,btn){return `<div class="block"><div class="bd"><div class="x">${ic('x',36)}</div><span class="tag">BLOCKED</span><h2>${title}</h2><p>${msg}</p>${rows.length?`<div class="dt">${rows.map(([l,v])=>`<div><label>${l}</label><b>${v}</b></div>`).join('')}</div>`:''}</div><div class="bbar"><button class="btn" data-a="unblock">${btn||'Scan again'}</button></div></div>`}
+const H=[];
+function X_scanAnim(cb){const fr=$('#frame');if(!fr)return;fr.classList.add('scan');setTimeout(()=>{if(!$('#frame'))return;fr.classList.remove('scan');fr.classList.add('ok');beep();cb&&cb()},2300)}
+function beep(){try{const a=beep.c||(beep.c=new AudioContext()),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.04;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.1)}catch(e){}}
+const X={};
+X.back=()=>{const s=H.pop()||'home';go(s,{noHist:1})};
+X.unblock=()=>{const b=$('.block');if(b)b.remove()};
+function overlay(html){const d=document.createElement('div');d.innerHTML=html;$('#app').appendChild(d.firstElementChild)}
+function modal(title,msg,body,okLabel,okCls,onOk){const d=document.createElement('div');d.className='scrim';d.innerHTML=`<div class="dlg"><h3>${title}</h3>${msg?`<p>${msg}</p>`:''}${body||''}<div class="row"><button class="btn" id="mc">Cancel</button><button class="btn ${okCls||'pri'}" id="mo">${okLabel}</button></div></div>`;$('#app').appendChild(d);d.querySelector('#mc').onclick=()=>d.remove();d.querySelector('#mo').onclick=()=>{if(onOk(d)!==false)d.remove()}}
+/* real 3D icons generated in Figma (assets/*.png) */
+['scale','box','mixer','chart','clip'].forEach(n=>ICO[n]=`<img src="assets/${n}.png" alt="" width="80" height="80">`);
+/* ================= RM DISPENSING ================= */
+const SACK=`<svg class="sack #C#" id="sack" viewBox="0 0 300 330"><path d="M62 30Q150 12 238 30L252 62Q284 190 270 306Q268 326 244 328L56 328Q32 326 30 306Q16 190 48 62Z" fill="#DDE1EA"/><path d="M62 30Q150 12 238 30L252 62Q150 48 48 62Z" fill="#C3C9D6"/><rect x="66" y="140" width="168" height="108" rx="12" fill="#fff"/><rect x="92" y="172" width="116" height="14" rx="7" fill="#C3C9D6"/><rect x="108" y="200" width="84" height="10" rx="5" fill="#DDE1EA"/></svg>`;
+const scaleBlock=(head,sc,msg)=>`<div class="card sc"><div class="kpi">${head}</div><div class="scene">${SACK.replace('#C#',sc?'':'hover')}<div class="pan" id="pan"></div><div class="col"></div><div class="body"><small>SW40 · RAW MATERIAL</small><div class="disp"><b id="num">0.000</b><span>kg</span></div><div class="lamps"><i class="lo" id="lLo">LOW</i><i class="ok" id="lOk">OK</i><i class="hi" id="lHi">HIGH</i></div></div></div><span class="chip c-info" id="st"><span class="spin"></span>Waiting for the scale…</span><p class="note" id="msg">${msg}</p></div>`;
+const demoH=a=>`<div class="demo"><span class="sub">Demo</span><button class="btn" data-a="${a}" data-v="low">Too little</button><button class="btn" data-a="${a}" data-v="ok">Within limits</button><button class="btn" data-a="${a}" data-v="high">Too much</button></div>`;
+const printerH=(name,tag,txt)=>`<div class="printer"><div class="pbody"><div class="led" id="led"></div></div><div class="slot"></div><div class="out"><div class="lbl"><div style="font-size:12px;font-weight:600">${name.toUpperCase()}</div><div style="height:40px;margin-top:8px">${barcode(tag)}</div></div></div></div><h2 style="text-align:center">Printing label…</h2><p class="note">${txt}</p>`;
+const dstat=(no,l)=>BT[no].disp[l.id]?'done':BT[no].esc[l.id]?'esc':'pend';
+const tgt=(l,no)=>scardH({code:`${l.id} · ${l.rm} · ${no}`,name:RMN[l.rm],f:[['Required (BMR)',kgs(l.qty)],['Tolerance',tolTxt(l)]]});
+V.d0=()=>{const t=S.dtab||'new',pend=Object.keys(BT).filter(no=>dispN(no)<BMR.length&&(dispN(no)>0||BT[no].mine));
+ const body=t==='new'?`<div class="fld"><label>Product (from BMR)</label><select class="inp"><option>Minimalist SPF 50 Sunscreen · 2,000 kg</option></select></div><div class="fld"><label>Batch code</label><input class="inp" id="bc" value="${nextBatch()}" autocomplete="off"></div><div class="hint" id="berr" style="color:var(--bad)"></div><div class="fld"><label>Mixer</label>${mixH()}</div>`
+ :`<h2>Pick a batch to continue adding raw materials</h2>${pend.map(no=>{const n=dispN(no);return `<button class="scard ${n?'':'t-warn'}" style="text-align:left;width:100%" data-a="dOpen" data-v="${no}"><div class="hd"><span class="code">${no}</span>${chipH(n?'info':'warn',n?'In progress':'Not started')}</div><div class="nm">Minimalist SPF 50 Sunscreen</div><hr><div class="grid2">${f('Dispensed',n+' / 21 RM')}${f('Batch size','2,000 kg')}</div><div class="bar2"><i style="width:${n/21*100}%"></i></div>${noteH('warn','Reason for pending',Object.keys(BT[no].esc).length?'Waiting for bulk bag release: line '+Object.keys(BT[no].esc).join(', ')+'.':n?(21-n)+' materials left to dispense.':'Created, no material dispensed yet.')}</button>`}).join('')}`;
+ return barH('RM Dispensing',1)+`<main>${tabsH([['new','New batch'],['pend','Pending · '+pend.length]],t,'dTab')}${body}</main>`+(t==='new'?bbarH([btnH('Create batch','pri','dCreate')]):'')};
+X.dTab=(t,v)=>go('d0',{dtab:v,noHist:1});
+X.dCreate=()=>{const c=($('#bc').value||'').trim().toUpperCase();if(!/^B\d{6}$/.test(c)){$('#berr').textContent='Enter a batch code like B260493.';return}if(BT[c]){$('#berr').textContent=c+' already exists. Open it from Pending.';return}BT[c]={no:c,date:new Date(),disp:{},esc:{},mine:1};S.batch=c;S.d1tab='steps';toast('Batch '+c+' created');go('d1')};
+X.dOpen=(t,v)=>{S.batch=v;S.d1tab='steps';go('d1')};
+V.d1=()=>{const no=S.batch,b=BT[no],n=dispN(no),tab=S.d1tab||'steps';let body;
+ if(tab==='bags'){const ks=kids(no).sort((a,b)=>b.at-a.at);body=ks.length?ks.map(c=>scardH({code:c.tag,chip:c.added?['ok','Added']:['info','Not added'],tone:c.added?'ok':'',name:RMN[c.rm],f:[['Weighed',kgs(c.net)],['From',c.parents.map(p=>p.tag).join(' + ')]]})).join(''):'<p class="hint" style="text-align:center;padding:40px 0">No small bags yet</p>'}
+ else body=scardH({code:no,chip:[n===21?'ok':'info',n+' / 21 dispensed'],name:'Minimalist SPF 50 Sunscreen',f:[['Batch size','2,000 kg'],['Started',dt(b.date)]]})+STEPS.map(X2=>{const ls=BMR.filter(l=>l.step===X2.s),d=ls.filter(l=>b.disp[l.id]).length;return `<div class="stp"><b>Step ${X2.s} · ${X2.name}</b>${chipH(d===ls.length?'ok':'info',d+' / '+ls.length)}</div>${X2.water?`<span class="hint">${X2.water}</span>`:''}<div class="list">${ls.map(l=>{const s=dstat(no,l),c=CB[b.disp[l.id]];return lrow({code:`${l.id} · ${l.rm}${l.note?' · '+l.note:''}`,name:RMN[l.rm],sub:(c?kgs(c.net)+' dispensed · ':'')+'Required '+kgs(l.qty),chip:s==='done'?['ok','Done']:s==='esc'?['bad','Blocked – escalated']:['info','Pending'],a:s==='done'?'':'dLine',v:l.id,chev:s!=='done',dim:s==='done'})}).join('')}</div>`}).join('')+'<span class="hint">Tap a pending RM to dispense it.</span>';
+ return barH(no,1)+`<main>${tabsH([['steps','BMR steps'],['bags','Small bags']],tab,'d1Tab')}${body}</main>`};
+X.d1Tab=(t,v)=>go('d1',{d1tab:v,noHist:1});
+X.dLine=(t,v)=>{S.line=v;S.bi=0;S.sel=[];S.dok=[];go('d2')};
+V.d2=()=>{const no=S.batch,l=line(S.line),b=BT[no],all=bagsOf(l.rm),use=all.filter(usable),bad=all.filter(x=>!usable(x)&&x.rem>0);
+ const have=S.sel.reduce((s,t)=>s+PB[t].rem,0),ok=S.sel.length&&have>=l.qty,others=use.filter(x=>!S.sel.includes(x.tag)),canEsc=!ok&&(!use.length||(S.sel.length&&!others.length)),e=b.esc[l.id];
+ const msg=canEsc?noteH('bad','Not enough '+RMN[l.rm],(use.length?kgs(have)+' in the selected bag(s)':'No usable bulk bag in store')+`, ${kgs(l.qty)} needed, and no other bag is available. Raise an escalation to the supervisor / stores.`):S.sel.length&&!ok?noteH('warn','Not enough in this bulk bag',`${kgs(have)} left, ${kgs(l.qty)} needed. Combine with another bag: ${others.map(x=>x.tag+' ('+kgs(x.rem)+')').join(', ')}. All picked bags are linked to the small bag.`):ok?noteH('ok','Enough RM picked',`${kgs(have)} in ${S.sel.length} bag${S.sel.length>1?'s':''} for ${kgs(l.qty)}.`):'';
+ return barH(RMN[l.rm],1)+`<main>${tgt(l,no)}${e?noteH('bad','Blocked – escalated',`Sent to ${e.to} at ${hm(e.at)}. Continue once stock is available.`):''}${secH('Available bulk bags','Oldest first')}<div class="list">${use.map(x=>{const s=S.sel.includes(x.tag),sg=!s&&S.sel.length&&!ok;return lrow({code:x.tag,name:'Lot '+x.lot,sub:`Remaining ${kgs(x.rem)} · Exp ${dmy(new Date(x.exp))}`,chip:s?['info','Picked']:sg?['warn','Suggested']:pst(x),sel:s,a:'dPick',v:x.tag})}).join('')}${bad.map(x=>lrow({code:x.tag,name:'Lot '+x.lot,sub:`Remaining ${kgs(x.rem)} · cannot be used`,chip:['bad',bagIssue(x)],dim:1})).join('')}${all.length?'':'<p class="hint">No bulk bag of this RM in store</p>'}</div>${msg}</main>`+bbarH([canEsc?btnH('Raise escalation','dan','dEsc'):btnH('Next · scan the bag','pri','dNext','',!ok)])};
+X.dPick=(t,v)=>{const i=S.sel.indexOf(v);i<0?S.sel.push(v):S.sel.splice(i,1);go('d2',{noHist:1})};
+X.dEsc=()=>{const l=line(S.line),have=S.sel.reduce((s,t)=>s+PB[t].rem,0);modal('Raise escalation?',`${RMN[l.rm]} is short by ${kgs(Math.max(0,l.qty-have))}. Line ${l.id} is marked Blocked – escalated.`,`<div class="fld"><label>Escalate to</label><select class="inp" style="background-color:var(--l2)"><option>Supervisor / Stores</option><option>Supervisor</option><option>Stores</option></select></div>`,'Raise escalation','dan',d=>{BT[S.batch].esc[l.id]={to:d.querySelector('select').value,at:new Date(),short:kgs(l.qty-have)};toast('Escalation raised · line '+l.id);go('d1',{noHist:1})})};
+X.dNext=()=>{S.dok=[];go('d3')};
+V.d3=()=>{const l=line(S.line),no=S.batch,done=S.sel.every(t=>S.dok.includes(t)),nxt=S.sel.find(t=>!S.dok.includes(t))||S.sel[0];
+ return barH('Scan bulk bag',1)+`<main>${tgt(l,no)}<div class="list">${S.sel.map(t=>{const x=PB[t],c=S.dok.includes(t);return lrow({code:t,name:'Lot '+x.lot,sub:'Remaining '+kgs(x.rem),chip:c?['ok','Scanned']:['info','Scan to confirm']})}).join('')}</div>${done?noteH('ok','Bulk bag confirmed','The scanned bag matches the bag you picked.'):camH(nxt,'','Scan the picked bulk bag')+`<div class="row2"><button class="btn pri sm" data-a="dScanBag" data-v="${nxt}" style="flex:2">Scan bag</button><button class="btn sm" data-a="dWrong">Try a wrong bag</button></div>`}</main>`+bbarH([btnH('Next · weigh','pri','dWeigh','',!done)])};
+X.dScanBag=(t,v)=>{t.disabled=true;X_scanAnim(()=>setTimeout(()=>{if(S.s==='d3'){S.dok.push(v);render()}},700))};
+X.dWrong=()=>{const l=line(S.line),w=Object.values(PB).find(b=>b.rm!==l.rm);overlay(blockH('Wrong bulk bag','This is not the bag you picked. Do not use it.',[['Picked',`${S.sel[0]} · ${RMN[l.rm]}`],['Scanned',`${w.tag} · ${RMN[w.rm]}`]]))};
+X.dWeigh=()=>go('d4');
+V.d4=()=>{const l=line(S.line);return barH('Weigh '+RMN[l.rm],1)+`<main><div class="card"><div class="grid2">${f('Target (BMR)',kgs(l.qty))}${f('Tolerance',tolTxt(l))}</div><span class="hint">${RMN[l.rm]} · from ${S.sel.join(' + ')}</span></div>${noteH('info','Set the target on the scale',`The scale gets ${kgs(l.qty)} as the OK limit and ${kgs(l.qty-tolOf(l))} – ${kgs(l.qty+tolOf(l))} as LOW / HIGH. Outside limits it will not save or print.`)}</main>`+bbarH([btnH('Set on scale','pri','dSet')])};
+X.dSet=()=>go('d5',{dscen:'ok'});
+V.d5=()=>{const l=line(S.line);return barH('Weigh '+RMN[l.rm],1)+`<main>${scaleBlock('SW40-01 · TARGET '+kgs(l.qty).toUpperCase(),S.dscen,'Weighing…')}${demoH('dSim')}</main>`+bbarH([btnH('Cancel','','back'),btnH('Print label','pri','dPrint','',1,'goPrint')])};
+X.dSim=(t,v)=>go('d5',{dscen:v,noHist:1});
+async function dScale(){const my=run,l=line(S.line),T=l.qty,tol=tolOf(l),lo=T-tol,hi=T+tol,sc=S.dscen,num=$('#num'),st=$('#st'),msg=$('#msg');await wait(900);if(my!==run)return;$('#pan').classList.add('dip');$('#sack').classList.add('dip');
+ const end=+(sc==='ok'?T+tol*.33:sc==='low'?T-tol*3:T+tol*3).toFixed(3),seq=[.5,.86,1.05,.97,1.01].map(k=>T*k).concat([end]);let cur=0;
+ for(const t of seq){const from=cur;for(let i=1;i<=14;i++){if(my!==run)return;const e=1-Math.pow(1-i/14,3);cur=from+(t-from)*e;num.textContent=cur.toFixed(3);await wait(22)}await wait(110)}
+ if(my!==run)return;num.textContent=end.toFixed(3);const lamp=end<lo?'Lo':end>hi?'Hi':'Ok';$('#l'+lamp).classList.add('on');
+ if(lamp==='Ok'){num.style.color='var(--ok)';st.className='chip c-ok';st.textContent='Stable · saved';msg.textContent='Saved on the scale. Printing the label…';S.dnet=end;$('#goPrint').disabled=false;await wait(1100);if(my===run)$('#goPrint').click()}
+ else{num.style.color=lamp==='Lo'?'var(--warn)':'var(--bad)';st.className='chip '+(lamp==='Lo'?'c-warn':'c-bad');const d=Math.abs(end<lo?lo-end:end-hi);st.textContent=(lamp==='Lo'?'LOW · add ':'HIGH · remove ')+d.toFixed(3)+' kg';msg.textContent=`Outside ${kgs(lo)} – ${kgs(hi)}. The scale will not save or print.`}}
+X.dPrint=()=>{const l=line(S.line),net=S.dnet;let left=net;const parents=[],rec=[];S.sel.forEach(t=>{const b=PB[t],take=+Math.min(b.rem,left).toFixed(3);if(take<=0)return;rec.push({tag:t,was:b.rem,now:+(b.rem-take).toFixed(3)});b.rem=+(b.rem-take).toFixed(3);left=+(left-take).toFixed(3);parents.push({tag:t,take})});
+ const tag=mkChild(l,S.batch,net,parents,new Date());BT[S.batch].disp[l.id]=tag;S.rec={tag,parents:rec};S.dscanned=false;go('d6')};
+V.d6=()=>{const c=CB[S.rec.tag];return barH('RM Dispensing')+`<main>${printerH(RMN[c.rm],c.tag,`${RMN[c.rm]} · ${kgs(c.net)} · ${c.tag}`)}</main>`};
+async function dPrintAnim(){const my=run;await wait(2300);if(my!==run)return;const l=$('#led');l&&l.classList.add('off');await wait(900);if(my!==run)return;go('d7',{noHist:1})}
+const labelH=c=>`<div class="label"><div class="r">${RMN[c.rm].toUpperCase()}<span>${c.rm}</span></div><p>Lot: ${c.lot} &nbsp; From: ${c.parents.map(p=>p.tag).join(' + ')}</p><p>Net: ${kgs(c.net)} &nbsp; ${dt(c.at)}</p><p>Batch: ${c.batch}</p>${barcode(c.tag)}<div class="tag">${c.tag}</div></div>`;
+V.d7=()=>{const c=CB[S.rec.tag],l=line(c.line),v=Math.round((c.net-l.qty)*1000),sc=S.dscanned;
+ if(!sc)return barH('RM Dispensing')+`<main><h2>Stick and scan</h2>${camH(c.tag,'','Stick the label on '+c.tag+', then scan it.')}<button class="btn pri sm" data-a="dScanLabel">Scan label</button></main>`+bbarH([`<button class="btn" data-a="dReprint">${ic('print',20)}Reprint label</button>`]);
+ return barH('RM Dispensing')+`<main>${noteH('ok','Recorded ✓',`${c.tag} · ${RMN[c.rm]} ${kgs(c.net)} · ${c.batch} line ${l.id} · from ${c.parents.map(p=>p.tag).join(' + ')}`)}${scardH({tone:'ok',code:c.tag,chip:['ok','Label printed'],name:`Small bag ${c.tag} – ${kgs(c.net)}`,f:[['Batch',c.batch],['BMR line',`${l.id} · Step ${l.step}`],['RM',RMN[c.rm]],['Lot',c.lot],['Target',kgs(l.qty)],['Actual',kgs(c.net)],['Variance',(v>=0?'+':'−')+Math.abs(v)+' g'],['Dispensed by',c.by]]})}
+ <div class="card"><h2>Bulk bag remaining</h2>${S.rec.parents.map(p=>`<div class="row2"><b style="color:var(--bT);font-size:12px">${p.tag}</b><span style="font-size:14px;font-weight:500">${kgs(p.was)} → <b>${kgs(p.now)}</b></span></div>${p.now<=0?`<div class="row2"><span class="hint">Bag fully used</span>${chipH('warn','Empty')}</div>`:''}`).join('')}</div>
+ <div class="card"><div class="row2"><h2>Small-bag label</h2><span class="hint">Printer 2</span></div>${labelH(c)}<button class="btn" data-a="dReprint">${ic('print',20)}Reprint label</button></div></main>`+bbarH([btnH('Back to steps','pri','dDone')])};
+X.dScanLabel=t=>{t.disabled=true;X_scanAnim(()=>setTimeout(()=>{if(S.s==='d7'){S.dscanned=true;render()}},700))};
+X.dReprint=()=>modal('Reprint label?','Same tag and data. No new bag or weight record is created.',`<div class="fld"><label>Reason</label><select class="inp" style="background-color:var(--l2)"><option>Printer out of paper</option><option>Printer jam</option><option>Label missed</option><option>Label damaged</option></select></div>`,'Reprint','pri',()=>{toast('Label reprinted · '+S.rec.tag);go('d6',{noHist:1})});
+X.dDone=()=>{S.sel=[];S.d1tab='steps';go('d1',{noHist:1})};
+/* ================= BATCH PREPARATION ================= */
+const nextLine=no=>BMR.filter(l=>l.step===S.pstep).find(l=>BT[no].disp[l.id]&&!CB[BT[no].disp[l.id]].added);
+const chipS=s=>s.done?['ok','Ended '+hm(s.end)]:s.start?['info','Started '+hm(s.start)]:['warn','Waiting'];
+V.p0=()=>{const no=BT[S.pb]?S.pb:'B260491';S.pb=no;const st=stepTimes(no);
+ return barH('Batch Preparation',1)+`<main><div class="fld"><label>Batch</label><select class="inp" id="pbs">${Object.keys(BT).filter(n=>dispN(n)>0).map(n=>`<option ${n===no?'selected':''}>${n}</option>`).join('')}</select></div>${secH('BMR steps',addedN(no)+' / 21 added')}<div class="list">${st.map(s=>{const X2=stepOf(s.s);return lrow({code:`Step ${s.s} · ${X2.eq}`,name:X2.name,sub:s.ticks.length+' / '+s.n+' added',chip:chipS(s),a:'pStep',v:s.s,chev:1})}).join('')}</div><span class="hint">Open the step you are on, then scan each small bag before adding it. The first and last addition time the step.</span></main>`};
+X.pStep=(t,v)=>{S.pstep=+v;go('p1')};X.pSteps=()=>go('p0',{noHist:1});X.pNext=()=>go('p1',{noHist:1});
+V.p1=()=>{const no=S.pb,X2=stepOf(S.pstep),st=stepTimes(no).find(s=>s.s===S.pstep),ls=BMR.filter(l=>l.step===S.pstep),nx=nextLine(no);
+ const rows=ls.map(l=>{const c=CB[BT[no].disp[l.id]],done=c&&c.added,isN=nx&&nx.id===l.id;return lrow({code:`${isN?'Next · ':''}${l.id} · ${l.rm}`,name:'Add '+RMN[l.rm],sub:kgs(l.qty)+(l.note?' · '+l.note:'')+(c?'':' · not dispensed yet'),chip:done?['ok','Added '+hm(c.added.at)]:c?['info','Ready']:['warn','Waiting'],sel:isN})}).join('');
+ let tail;if(st.done)tail=noteH('ok','Step '+X2.s+' complete',`All RM for this step is added. Step time ${mins(st.end-st.start)} min (plan ${X2.plan} min).`);else if(nx)tail=bagScanH(BT[no].disp[nx.id],RMN[nx.rm],kgs(nx.qty))+`<div class="row2"><button class="btn pri sm" data-a="pScan" data-v="${BT[no].disp[nx.id]}" style="flex:2">Scan next bag</button><button class="btn sm" data-a="pWrong">Try a wrong bag</button></div>`;else tail=noteH('warn','Nothing ready','The next RM is not dispensed yet. Dispense it first.');
+ return barH('Batch Preparation',1)+`<main>${scardH({code:`Step ${X2.s} · ${X2.eq} · ${no}`,chip:chipS(st),name:X2.name,sub:X2.water||''})}${!st.done&&nx?tail:''}<div class="list">${rows}</div>${!st.done&&nx?'':tail}</main>`+(st.done?bbarH([btnH('Back to steps','pri','pSteps')]):'')};
+X.pScan=(t,v)=>{t.disabled=true;X_scanAnim(()=>setTimeout(()=>{if(S.s==='p1'){S.pbag=v;go('p2')}},700))};
+X.pWrong=()=>{const no=S.pb,i=(S.pw=((S.pw||0)+1)%4),ad=kids(no).find(c=>c.added),ws=kids(no).find(c=>!c.added&&line(c.line).step!==S.pstep),ex=BMR.filter(l=>l.step===S.pstep&&!(BT[no].disp[l.id]&&CB[BT[no].disp[l.id]].added)).map(l=>RMN[l.rm]).join(' or ');
+ const B=[()=>blockH('Already added',`Added ${dt(ad.added.at)} by ${ad.added.by} into ${stepOf(line(ad.line).step).eq}.`,[['Scanned',ad.tag+' · '+RMN[ad.rm]]]),()=>blockH('Not an RM bag','P010004512 is a product label, not a raw material. It cannot go into the vessel.',[['Scanned','P010004512']]),()=>blockH('Bulk bag scanned','Only small bags dispensed for this batch can be added.',[['Scanned','R010000126 · Bulk bag']]),()=>ws?blockH('Wrong step',`${RMN[ws.rm]} belongs to Step ${line(ws.line).step}, not Step ${S.pstep}.`,[['Expected · Step '+S.pstep,ex||'—'],['Scanned',`${RMN[ws.rm]} · ${ws.line}`]]):B[0]()];overlay(B[i]())};
+V.p2=()=>{const c=CB[S.pbag],l=line(c.line);return barH('Batch Preparation',1)+`<main>${scardH({code:c.tag,chip:['ok','Verified'],name:RMN[c.rm],f:[['Weight',kgs(c.net)],['Lot',c.lot],['Source bulk bag',c.parents.map(p=>p.tag).join(' + ')],['Batch code',c.batch],['BMR line',`${l.id} · Step ${l.step}`],['Dispensed by',c.by],['Dispensed at',dt(c.at)]]})}<div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px">${['RM tag','Same batch','Right RM for step','Not added yet'].map(x=>`<span class="chip c-ok" style="height:28px;padding:0 10px">${ic('check',14)}${x}</span>`).join('')}</div></div></main>`+bbarH([btnH('Cancel','','back'),btnH('Confirm added','pri','pConfirm')])};
+X.pConfirm=()=>{const c=CB[S.pbag],l=line(c.line),X2=stepOf(l.step),before=stepTimes(S.pb).find(s=>s.s===l.step);c.added={at:new Date(),by:'Amit Singh'};const after=stepTimes(S.pb).find(s=>s.s===l.step),notes=[];if(!before.start)notes.push(`Step ${X2.s} · ${X2.name} started ${hm(c.added.at)}.`);if(after.done)notes.push(`Step ${X2.s} ended ${hm(after.end)} · ${mins(after.end-after.start)} min (plan ${X2.plan} min).`);if(!notes.length)notes.push(`Step ${X2.s} · ${after.ticks.length} of ${after.n} added.`);S.pdone={until:Date.now()+45000,notes};go('p3',{noHist:1})};
+V.p3=()=>{const c=CB[S.pbag],l=line(c.line),X2=stepOf(l.step),d=S.pdone,left=Math.max(0,Math.ceil((d.until-Date.now())/1000)),all=addedN(S.pb)===21,sd=stepTimes(S.pb).find(s=>s.s===l.step).done;
+ return barH('Batch Preparation')+`<main>${scardH({tone:'ok',code:c.tag,chip:['ok','Added '+hm(c.added.at)],name:RMN[c.rm]+' added',f:[['Qty',kgs(c.net)],['Vessel',X2.eq],['BMR line',`${l.id} · ${X2.name}`],['Operator',c.added.by]],more:d.notes.map(n=>noteH('info','BMR step timing',n)).join('')})}<button class="btn dan" data-a="pUndo" ${left?'':'disabled'}>${left?ic('undo',20)+'Undo · <span id="ul">'+left+'</span> s':ic('lock',20)+'Locked'}</button></main>`+bbarH([btnH(all?'View batch summary':sd?'Back to steps':'Scan next bag','pri',all?'pSum':sd?'pSteps':'pNext')])};
+function p3Timer(){const my=run,iv=setInterval(()=>{if(my!==run){clearInterval(iv);return}const l=Math.max(0,Math.ceil((S.pdone.until-Date.now())/1000)),u=$('#ul');if(u)u.textContent=l;if(!l){clearInterval(iv);render()}},500)}
+X.pUndo=()=>modal('Undo addition?',`${RMN[CB[S.pbag].rm]} ${kgs(CB[S.pbag].net)} was added at ${hm(CB[S.pbag].added.at)}. The step timing is updated.`,`<div class="fld"><label>Reason</label><select class="inp" style="background-color:var(--l2)"><option>Scanned the wrong bag</option><option>Bag not emptied into the vessel</option><option>Charged at the wrong time</option></select></div>`,'Undo addition','dan',()=>{CB[S.pbag].added=null;toast('Addition undone');go('p1',{noHist:1})});
+X.pSum=()=>go('p4');
+V.p4=()=>{const no=S.pb,ks=BMR.map(l=>CB[BT[no].disp[l.id]]);const ts=ks.map(c=>c.added.at).sort((a,b)=>a-b);return barH('Batch Preparation',1)+`<main>${scardH({tone:'ok',code:no,chip:['ok','All RM added'],name:'Minimalist SPF 50 Sunscreen',f:[['First addition',hm(ts[0])],['Last addition',hm(ts[20])],['Addition window',mins(ts[20]-ts[0])+' min'],['RM lines','21 / 21']]})}<div class="list">${BMR.map((l,i)=>lrow({code:l.id,name:RMN[l.rm],sub:`Planned ${kgs(l.qty)} · Added ${kgs(ks[i].net)}`})).join('')}</div></main>`+bbarH([btnH('Open batch report','pri','rOpen',no)])};
+/* ================= ANALYTICS ================= */
+const AD=[['1.a','Natrlquest E30',4,-15.41,-6.94,16.78,-50,35.97,[]],['1.b','Allantoin',4,15.63,24.51,41.17,-3.72,64.48,[-50]],['1.c','Sepinov EMT-10',2,-26.52,-8.46,13.95,-31.26,50,[]],['1.d','Solagum AX',10,-12.68,-1.96,9.53,-13.91,20,[-46.4]],['1.e','Hybloom Sodium Hyaluronate',1,-.13,3.54,10.57,-5.69,10.57,[-30.32,35.48,55.8]],['2.a','Dub Helioptima',200,-11.5,-6.92,-.3,-21.53,3.19,[41.8]],['2.b','Vitamin F Forte',1,-.28,7.34,16.71,-23.06,36.26,[]],['2.c','D-Panthenol Care',1,-4.63,-.14,11.76,-16.73,15.09,[54.68]],['2.d','Finester CC 8010',80,-8.74,4.13,38.97,-25.23,69.96,[]],['2.e','Parsol 340 (Octocrylene)',400,-39.92,-25.25,17.44,-55.41,29.78,[]],['2.f','Eusolex 9020',120,-32.39,-21.31,-3.57,-39.77,21.48,[]],['2.g','Parsol EHT',40,-14.68,17.13,47.87,-46.98,61.39,[]],['2.h','Montanov 202',120,11.08,23.32,31.67,9.61,48.95,[-25.96]],['2.i','Arlacel 165 FL TH',40,-12.31,2.5,13.44,-34.02,44.01,[]],['4.a','Sepinov EMT-10',4,-34.14,-26.69,-17.66,-58.63,-13.02,[26.63]],['4.b','Eusolex T AVO',80,-16.25,11.31,24.94,-39.78,49,[]],['6.a','Isododecane',120,-25,-17.36,13.42,-32.6,15.66,[]],['6.b','Vitamin E Acetate',4,-23.31,-3.73,15.13,-32.82,17.09,[]],['7.a','Niacinamide IP',80,-37.78,-23.81,-3.37,-39.26,21.87,[]],['8.a','NaturoBG 1,3 Butylene Glycol',40,-.82,8.26,28.78,-11.93,57.5,[]],['8.b','Euxyl PE 9010',44,1.33,13.87,19.67,-17.07,31.22,[-29.55,53.88]]].map(r=>({id:r[0],nm:r[1],tol:r[2],q1:r[3],med:r[4],q3:r[5],lo:r[6],hi:r[7],out:r[8]})).sort((a,b)=>Math.abs(b.med)-Math.abs(a.med));
+const ST2=[[4,'Addition to mfg vessel',20,23,17,23,8,25,[]],[1,'Aqueous phase',30,34,28,36,24,37,[]],[6,'Remaining material',10,11,10,12,8,12,[5,16]],[2,'Oil phase',60,64,54,68,46,74,[]],[8,'Further processing',30,32,31,33,31,33,[12,27,37,49]]].map(r=>({s:r[0],nm:r[1],plan:r[2],med:r[3],q1:r[4],q3:r[5],lo:r[6],hi:r[7],out:r[8]}));
+const FW2=[['B260483',173,'28/11 17:48–22:23',3.44,3.45,3.45,3.42,3.47,[3.33,3.41,3.48,3.49,3.49],'ok','OK'],['B260484',119,'28/11 22:24–01:14',3.45,3.45,3.47,3.42,3.49,[3.51,3.52,3.55,3.56,3.57,3.57,3.62],'warn','Check']];
+const KPI={d:[['Batches','9','Minimalist SPF 50 Sunscreen'],['Weighings','189',''],['Median error','20%','of line tolerance'],['RMs with bias','2','lines 2.e, 4.a · median beyond ±25%']],s:[['Median addition window','4 h 23 min','first to last addition'],['Step runs over plan','62%','45 step runs'],['Slowest vs plan','Step 4','median 115% of plan'],['Batches','9','']],f:[['CLDs weighed','292','2 batches'],['Mean weight','3.450 kg',''],['Spread (SD)','23 g',''],['Outliers','12','beyond 1.5× IQR']]};
+const col=t=>t==='bad'?'var(--bad)':t==='warn'?'var(--warn)':'var(--ok)';
+const gaug=(o)=>`<div class="gau"><i class="mid"></i>${o.from!=null?`<i class="rng" style="left:${o.from}%;width:${Math.max(o.to-o.from,2)}%;background:${col(o.t)}"></i>`:''}${o.fill!=null?`<i class="fillb" style="width:${o.fill}%;background:${col(o.t)}"></i>`:''}${o.plan!=null?`<i class="plan" style="left:${o.plan}%"></i>`:''}${(o.odd||[]).map(x=>`<i class="odd" style="left:${x}%"></i>`).join('')}${o.dot!=null?`<i class="dotc" style="left:${o.dot}%;background:${col(o.t)}"></i>`:''}</div>`;
+const arow=(o)=>`<div style="padding:12px 0;border-top:1px solid var(--stroke)"><div class="row2"><b style="font-size:14px;font-weight:500">${o.t}</b>${chipH(o.c[0],o.c[1])}</div><div class="hint" style="color:var(--t80)">${o.l}</div>${o.s?`<div class="hint">${o.s}</div>`:''}${o.g}</div>`;
+const bplot=(lab,sub,mp,r,ex)=>`<div class="bp"><div class="lb2">${lab}<small>${sub}</small></div><div class="pw"><i class="wh" style="left:${mp(r.lo)}%;width:${mp(r.hi)-mp(r.lo)}%"></i><i class="bx" style="left:${mp(r.q1)}%;width:${Math.max(mp(r.q3)-mp(r.q1),2)}%"></i><i class="md" style="left:${mp(r.med)}%"></i>${r.out.map(x=>`<i class="odd" style="left:${mp(x)}%;top:10.5px"></i>`).join('')}${ex||''}</div></div>`;
+V.a0=()=>{const t=S.atab||'d',v=S.aview||'simple',more=S.amore||6;let body,k=KPI[t];
+ if(t==='d'){const mp=x=>(x+150)/3;body=v==='simple'?`<h2>Which RM lines need attention</h2><span class="hint">Worst first. “Usually” means the typical result over 9 batches. Dot = typical result, bar = where most batches fall.</span><div class="row2 hint"><span>Too little</span><span style="text-align:center">Target</span><span style="text-align:right">Too much</span></div>${AD.slice(0,more).map(d=>{const a=Math.abs(d.med),tn=a>=25?'bad':a>=15?'warn':'ok',g=d.med/100*d.tol,gs=Math.abs(g)<10?Math.abs(g).toFixed(1):Math.round(Math.abs(g));return arow({t:`${d.id} ${d.nm}`,c:[tn,a>=25?'Problem':a>=15?'Watch':'OK'],l:`Usually ${gs} g ${g<0?'short':'over'} · limit ±${d.tol} g`,g:gaug({from:(d.q1+100)/2,to:(d.q3+100)/2,dot:(d.med+100)/2,t:tn})})}).join('')}${more<AD.length?`<button class="btn" data-a="aMore">Load more · ${AD.length-more} more lines</button>`:''}`
+  :`<h2>Dispensing error by RM line</h2><span class="hint">Actual minus target as % of tolerance. Grey band = within tolerance (±100%).</span>${AD.slice(0,more).map(d=>bplot(d.id+' '+d.nm,`± ${d.tol} g`,mp,d,'<i class="mid" style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--t40)"></i>')).join('')}${more<AD.length?`<button class="btn" data-a="aMore">Load more · ${AD.length-more} more lines</button>`:''}<div class="lgd"><span>▭ Middle 50%</span><span>│ Median</span><span>— Range</span><span>○ Outlier</span></div>`}
+ else if(t==='s'){const mp=x=>x/80*100;body=`<h2>How long each step usually takes</h2><span class="hint">First to last scanned addition, over 9 batches. Blue line = planned time. Step 7 has one addition, so it can’t be timed.</span>`+(v==='simple'?ST2.map(s=>{const pc=Math.round(s.med/s.plan*100)-100,tn=pc>10?'bad':pc>0?'warn':'ok';return arow({t:`Step ${s.s} · ${s.nm}`,c:[tn,pc>10?'Over plan':pc>0?'Slightly over':'On time'],l:`Usually ${s.med} min · plan ${s.plan} min (${pc>0?'+':''}${pc}%)`,s:`Most batches: ${s.q1}–${s.q3} min`,g:gaug({fill:mp(s.med),plan:mp(s.plan),t:tn})})}).join(''):ST2.map(s=>bplot('Step '+s.s,`${s.nm} · plan ${s.plan} min`,mp,s,`<i class="plan" style="position:absolute;left:${mp(s.plan)}%;top:0;bottom:0;width:2px;background:var(--info)"></i>`)).join(''))}
+ else{const mp=x=>(x-3.3)/.35*100;body=`<span class="hint">Source: Tube Line 2 checkweigher export (reporter.csv) · Vitamin B5 10% Moisturizer</span><h2>Shipper weight by batch</h2><span class="hint">Total weight of each shipper (CLD). See whether a batch with an RM problem also drifted at filling.</span>`+FW2.map(r=>{const o={q1:r[3],med:r[4],q3:r[5],lo:r[6],hi:r[7],out:r[8]};return v==='simple'?arow({t:r[0],c:[r[9],r[10]],l:`Usually ${r[4].toFixed(3)} kg · most between ${r[3].toFixed(3)} and ${r[5].toFixed(3)} kg`,s:`${r[2]} · ${r[8].length} odd weights (${Math.min(...r[8]).toFixed(2)} to ${Math.max(...r[8]).toFixed(2)} kg)`,g:gaug({from:mp(r[3]),to:mp(r[5]),dot:mp(r[4]),odd:r[8].map(mp),t:r[9]})}):bplot(r[0],`${r[1]} CLDs · ${r[2]}`,mp,o)}).join('')}
+ const tg=`<div class="seg2"><button class="${v==='simple'?'on':''}" data-a="aView" data-v="simple">${ic('list',16)}</button><button class="${v==='box'?'on':''}" data-a="aView" data-v="box">${ic('chart',16)}</button></div>`;
+ return barH('Batch Analytics',1)+`<main>${tabsH([['d','Accuracy'],['s','Step time'],['f','Fill weight']],t,'aTab')}<div class="kp">${k.map(x=>`<div><label>${x[0]}</label><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div><div class="card"><div class="row2"><span class="hint">${v==='simple'?'Simple view':'Box plot (details)'}</span>${tg}</div>${body}</div></main>`};
+X.aTab=(t,v)=>go('a0',{atab:v,amore:6,noHist:1});X.aView=(t,v)=>go('a0',{aview:v,noHist:1});X.aMore=()=>go('a0',{amore:AD.length,noHist:1});
+/* ================= REPORTING ================= */
+const REC=[['1.a','1000000153','Natrlquest E30','AR261012',2,1.998,'08:00'],['1.b','1000000006','Allantoin','AR261001',2,1.998,'08:06'],['1.c','1000000207','Sepinov EMT-10','AR261014',1,1.001,'08:12'],['1.d','1000000224','Solagum AX','AR261016',4.96,4.962,'08:18'],['1.e','1000000221','Hybloom Sodium Hyaluronate','AR261015',.04,.04,'08:24'],['2.a','1000000079','Dub Helioptima','AR261005',100,99.977,'08:10'],['2.b','1000000248','Vitamin F Forte','AR261018',.4,.4,'08:19'],['2.c','1000000076','D-Panthenol Care','AR261004',.04,.04,'08:28'],['2.d','1000000091','Finester CC 8010','AR261009',40,40.005,'08:37'],['2.e','1000000332','Parsol 340 (Octocrylene)','AR261019 + AR261119',200,200.11,'08:46'],['2.f','1000000087','Eusolex 9020','AR261006',60,59.965,'08:55'],['2.g','1000000346','Parsol EHT','AR261020',20,19.983,'09:04'],['2.h','1000000149','Montanov 202','AR261011',60,60.038,'09:13'],['2.i','1000000015','Arlacel 165 FL TH','AR261002',20,20.001,'09:22'],['4.a','1000000207','Sepinov EMT-10','AR261014',2,1.999,'10:05'],['4.b','1000000089','Eusolex T AVO','AR261007',40,39.987,'10:13'],['6.a','1000000127','Isododecane','AR261010',60,59.97,'11:10'],['6.b','1000000247','Vitamin E Acetate','AR261017',2,2,'11:15'],['7.a','1000000157','Niacinamide IP','AR261013',40,39.98,'10:40'],['8.a','1000000030','NaturoBG 1,3 Butylene Glycol','AR261003',20,20.023,'11:35'],['8.b','1000000090','Euxyl PE 9010','AR261008',22,21.987,'11:47']];
+const AUD=[['ok','Added','R010000221','01-12-2026 11:47','8.b Euxyl PE 9010 21.987 kg into MV-01 Mfg vessel'],['warn','Manual ID entry','R010000220','01-12-2026 11:35','Tag typed in, barcode unreadable'],['ok','Added','R010000220','01-12-2026 11:35','8.a NaturoBG 1,3 Butylene Glycol 20.023 kg into MV-01 Mfg vessel'],['ok','Added','R010000218','01-12-2026 11:15','6.b Vitamin E Acetate 2.000 kg into MV-01 Mfg vessel'],['ok','Added','R010000217','01-12-2026 11:10','6.a Isododecane 59.970 kg into MV-01 Mfg vessel'],['ok','Added','R010000219','01-12-2026 10:40','7.a Niacinamide IP 39.980 kg into WV-01 Wax vessel'],['ok','Added','R010000216','01-12-2026 10:13','4.b Eusolex T AVO 39.987 kg into MV-01 Mfg vessel'],['ok','Added','R010000215','01-12-2026 10:05','4.a Sepinov EMT-10 1.999 kg into MV-01 Mfg vessel'],['ok','Added','R010000214','01-12-2026 09:22','2.i Arlacel 165 FL TH 20.001 kg into WV-01 Wax vessel'],['ok','Added','R010000213','01-12-2026 09:13','2.h Montanov 202 60.038 kg into WV-01 Wax vessel'],['warn','Undo','R010000210','01-12-2026 08:47','Addition of Parsol 340 undone, re-added after Finester dissolved'],['ok','Added','R010000210','01-12-2026 08:46','2.e Parsol 340 (Octocrylene) 200.110 kg into WV-01 Wax vessel'],['bad','Wrong step','R010000215','01-12-2026 08:21','Sepinov EMT-10 (remaining qty) scanned in Step 1 · blocked'],['brand','Dispensed','R010000210','01-12-2026 06:06','2.e Parsol 340 (Octocrylene) 200.110 kg from R010000119 + R010000138']];
+const tlH=(events,withBox)=>`<div class="tl">${events.map((e,i)=>`<div class="ev" style="--c:${col(e[0]==='brand'?'ok':e[0])}"><div class="rail"><span class="dot" style="--c:${e[0]==='brand'?'var(--bD)':col(e[0])}"></span>${i<events.length-1?'<i></i>':''}</div><div class="b"><div class="t1"><b>${e[1]}</b><span>${e[2]}</span></div><div class="by">By ${e[5]||'Amit Singh'} · ${e[3]}</div><div class="tx">${e[4]}</div>${e[6]?`<div class="rs" style="--c:${col(e[0])};background:var(--${e[0]==='bad'?'badbg':'warnbg'})">${e[6]}</div>`:''}</div></div>`).join('')}</div>`;
+V.r0=()=>{const t=S.rtab||'b',list=[['B260490','warn','Under review',dmy(at(8,0,-1)),'3','3 h 47 min','21 / 21']].concat(Object.keys(BT).map(no=>[no,'info','In progress',dmy(BT[no].date),'0','—',addedN(no)+' / 21']));
+ const body=t==='b'?`<div class="inp" style="display:flex;align-items:center;gap:10px;color:var(--t40)">${ic('search',20)}Batch no. or any barcode</div>${list.map(r=>`<button class="scard ${r[1]==='warn'?'t-warn':''}" style="text-align:left;width:100%" data-a="rOpen" data-v="${r[0]}"><div class="hd"><span class="code">${r[0]}</span>${chipH(r[1],r[2])}</div><div class="nm">Minimalist SPF 50 Sunscreen</div><hr><div class="grid2">${f('Date',r[3])}${f('Deviations',r[4])}${f('Addition window',r[5])}${f('RM added',r[6])}</div></button>`).join('')}`
+ :`<span class="hint">Scan or type a bulk bag tag to see every small bag and batch it went into (recalls).</span>${camH(S.rtag||'R010000138',S.rok?'ok':'','Scan the bulk bag barcode')}<button class="btn pri sm" data-a="rScan">Scan bag</button><div class="fld"><label>Or type the tag</label><input class="inp" id="rtg" value="${S.rtag||'R010000138'}" autocomplete="off"></div>${S.rres||''}`;
+ return barH('Batch Reporting',1)+`<main>${tabsH([['b','Batches'],['l','Reverse lookup']],t,'rTab')}${body}</main>`};
+X.rTab=(t,v)=>go('r0',{rtab:v,rres:'',rok:0,noHist:1});
+X.rScan=t=>{const tg=($('#rtg').value||'').trim().toUpperCase();t.disabled=true;X_scanAnim(()=>setTimeout(()=>{S.rtag=tg;S.rok=1;const p=PB[tg];if(!p){S.rres=noteH('bad','Not a bulk bag tag',tg+' is not a bulk bag in CM Sarthi.')}else{const went=Object.values(CB).filter(c=>c.parents.some(q=>q.tag===tg));const st=pst(p);S.rres=scardH({code:p.tag,chip:st,name:RMN[p.rm],f:[['Lot',p.lot],['Original',kgs(p.orig)],['Remaining',kgs(p.rem)],['Batches',String(new Set(went.map(c=>c.batch)).size+(tg==='R010000138'?1:0))]]})+'<h2>Went into</h2>'+(tg==='R010000138'?`<div class="card"><div class="row2"><span class="hint">R010000210 · line 2.e</span>${chipH('ok','Added')}</div><b style="font-size:16px">B260490</b><span class="hint">0.110 kg drawn · 01-12-2026 06:06</span><button class="btn sm" data-a="rOpen" data-v="B260490">Open batch</button></div>`:'')+went.map(c=>`<div class="card"><div class="row2"><span class="hint">${c.tag} · line ${c.line}</span>${chipH(c.added?'ok':'info',c.added?'Added':'Not added')}</div><b style="font-size:16px">${c.batch}</b><span class="hint">${kgs(c.parents.find(q=>q.tag===tg).take)} drawn · ${dt(c.at)}</span><button class="btn sm" data-a="rOpen" data-v="${c.batch}">Open batch</button></div>`).join('')+(went.length||tg==='R010000138'?'':'<p class="hint">Not used in any batch yet.</p>')}if(S.s==='r0')render()},700))};
+X.rOpen=(t,v)=>{S.rb=v;S.rmore=5;S.rgmore=0;S.raud=10;go('r1')};
+V.r1=()=>{const no=S.rb,st=no==='B260490'?'Under review':'In progress',signed=S.signed&&S.signed[no],stl=signed?'Closed':st,live=no!=='B260490';
+ const rows=live?kids(no).map(c=>[c.line,'',RMN[c.rm],c.lot,line(c.line).qty,c.net,c.added?hm(c.added.at):'—']):REC;const n=S.rmore;
+ const head=scardH({tone:stl==='Under review'?'warn':'',code:no,chip:[stl==='Under review'?'warn':'info',stl],name:'Minimalist SPF 50 Sunscreen',f:[['Batch size','2,000 kg'],['Equipment','MV-01 · WV-01'],['First addition',live?(addedN(no)?dt(at(6,32)):'—'):'01-12-2026 08:00'],['Last addition',live?'—':'01-12-2026 11:47']].concat(signed?[['Signed off',signed]]:[]),more:`<div class="row2"><button class="btn sm" data-a="rPdf">${ic('print',20)}Download report</button><button class="btn pri sm" data-a="rSign" ${live||signed?'disabled':''}>${ic('pen',20)}Sign-off</button></div>`});
+ const kp=live?[['RM lines added',addedN(no)+' / 21',''],['RM planned vs issued','696.44 / '+kids(no).reduce((s,c)=>s+c.net,0).toFixed(2),'kg, water excluded'],['Deviations','0',''],['Addition window','Running','first to last addition']]:[['RM lines added','21 / 21',''],['RM planned vs issued','696.44 / 696.46','kg, water excluded'],['Deviations','3',''],['Addition window','3 h 47 min','first to last addition']];
+ const sheet=`${secH('Dispensing sheet','Showing '+Math.min(n,rows.length)+' of '+rows.length)}${rows.slice(0,n).map(r=>scardH({code:`${r[0]}${r[1]?' · '+r[1]:''}`,chip:['ok','Within'],name:r[2],f:[['A.R. / lot',r[3]],['Std. qty',kgs(r[4])],['Issued',kgs(r[5])],['Variance',(r[5]-r[4]>=0?'+':'−')+Math.abs(Math.round((r[5]-r[4])*1000))+' g'],['Dispensed by','Sunita Devi'],['Added',r[6]+' · Amit Singh']]})).join('')}${n<rows.length?`<button class="btn" data-a="rMore">Load more · ${rows.length-n} more lines</button>`:''}`;
+ let extra='';if(!live){const T=[['Step 1 · Aqueous phase',24,30],['Step 2 · Oil phase',72,60],['Step 4 · Addition to mfg vessel',8,20],['Step 6 · Remaining material',5,10],['Step 7 · Side phase',0,15],['Step 8 · Further processing',12,30]];
+  extra=`<div class="card"><h2>Step timeline</h2><span class="hint">How long each step took compared with its plan. Step 2 ran 12 min over.</span>${T.map(s=>{const ov=s[1]>s[2];return s[1]===0?arow({t:s[0],c:['info','Single addition'],l:'One bag added at 10:40',s:'A step with one addition can’t be timed.',g:''}):arow({t:s[0],c:[ov?'warn':'ok',ov?'Over plan':'On time'],l:`Took ${s[1]} min · plan ${s[2]} min (${ov?s[1]-s[2]+' min over':s[2]-s[1]+' min under'})`,g:gaug({fill:s[1]/(Math.max(s[1],s[2])*1.15)*100,plan:s[2]/(Math.max(s[1],s[2])*1.15)*100,t:ov?'warn':'ok'})})}).join('')}</div>
+  <div class="card"><div class="row2"><h2>Deviations and exceptions</h2><span class="cnt">3</span></div>${tlH([['bad','Wrong step','R010000215','01-12-2026 08:21','Sepinov EMT-10 (remaining qty) scanned in Step 1 · blocked','Amit Singh','Reason: Belongs to Step 4 · Approver: —'],['warn','Undo','R010000210','01-12-2026 08:47','Addition of Parsol 340 undone, re-added after Finester dissolved','Amit Singh','Reason: Added at the wrong time · Approver: Rakesh Verma'],['warn','Manual ID entry','R010000220','01-12-2026 11:35','Tag typed in, barcode unreadable','Amit Singh','Reason: Label damaged · Approver: Rakesh Verma']])}</div>
+  <div class="card"><h2>Where each ingredient came from</h2><span class="hint">Bulk bag → small bag → this batch.</span><div class="list" style="padding:0">${REC.slice(0,5+S.rgmore).map((r,i)=>lrow({code:`Made from bulk bag ${r[0]==='2.e'?'R010000119 + R010000138':'R0100001'+(11+i)}`,name:`${r[0]} ${r[2]}`,sub:`Small bag R0100002${String(i+1).padStart(2,'0')} · ${kgs(r[5])}`,chip:['ok','Added']})).join('')}</div>${S.rgmore<16?`<button class="btn" data-a="rGMore">Load more · 16 more lines</button>`:''}</div>
+  <div class="card"><h2>Audit trail</h2><span class="hint">Latest first · ${Math.min(S.raud,AUD.length)} of 67 events</span>${tlH(AUD.slice(0,S.raud))}${S.raud<AUD.length?`<button class="btn" data-a="rAud">Load more · ${67-S.raud} more events</button>`:''}</div>`}
+ return barH(no,1)+`<main>${head}<div class="kp">${kp.map(x=>`<div><label>${x[0]}</label><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>${sheet}${extra}</main>`};
+X.rMore=()=>{S.rmore+=8;go('r1',{noHist:1})};X.rGMore=()=>{S.rgmore=16;go('r1',{noHist:1})};X.rAud=()=>{S.raud=AUD.length;go('r1',{noHist:1})};
+X.rPdf=()=>toast('PDF exported · '+S.rb+'.pdf');
+X.rSign=()=>modal('Sign off batch',`${S.rb==='B260490'?'3 deviations are logged on this batch. ':''}Choose what your signature means.`,`<div class="fld"><label>Meaning</label><select class="inp" style="background-color:var(--l2)"><option>Approved with deviations noted</option><option>Reviewed and approved</option><option>Rejected – send back to QA</option></select></div><div class="fld"><label>PIN (demo: 1234)</label><input class="inp" id="pin" type="password" style="background-color:var(--l2)" autocomplete="off"><div class="hint" id="perr" style="color:var(--bad)"></div></div>`,'Sign off','pri',d=>{if(d.querySelector('#pin').value!=='1234'){d.querySelector('#perr').textContent='Wrong PIN. Try 1234.';return false}S.signed=S.signed||{};S.signed[S.rb]='Rakesh Verma · '+dt(new Date())+' · '+d.querySelector('select').value;toast('Batch signed off');go('r1',{noHist:1})});
+/* ---------- render + events ---------- */
+function render(){const a=$('#app');a.innerHTML=V[S.s]();if(S.s==='scale')startScale();if(S.s==='print')startPrint();if(S.s==='stick')startStick();if(S.s==='d5')dScale();if(S.s==='d6')dPrintAnim();if(S.s==='p3')p3Timer()}
+document.addEventListener('change',e=>{if(e.target.id==='pbs'){S.pb=e.target.value;render()}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+ if(a==='home')go('home');else if(a==='tile'){({'RM Inward':'weigh','RM Dispensing':'d0','Batch Preparation':'p0','Batch Analytics':'a0','Batch Reporting':'r0'})[v]&&go(({'RM Inward':'weigh','RM Dispensing':'d0','Batch Preparation':'p0','Batch Analytics':'a0','Batch Reporting':'r0'})[v],{noHist:0})}
+ else if(a==='weigh'||a==='weighTab')go('weigh');else if(a==='hist')go('hist');
+ else if(a==='set'){S.lot=$('#lot').value||S.lot;go('scale',{scen:'ok'})}
+ else if(a==='print')go('print')
+ else if(a==='sim'){go('scale',{scen:v})}
+ else if(a==='next'){S.tag='R01'+String(+S.tag.slice(3)+1).padStart(7,'0');go('weigh')}
+ else if(a==='reprint')dialog(v);
+ else if(X[a])X[a](t,v)});
+function dialog(tag){const d=document.createElement('div');d.className='scrim';d.innerHTML=`<div class="dlg"><h3>Reprint label?</h3><p>Same tag and data. No new bag or weight record is created.</p><div class="fld"><label>Reason</label><select class="inp" style="background-color:var(--l2)"><option>Printer out of paper</option><option>Printer jam</option><option>Label missed</option><option>Label damaged</option><option>Other</option></select></div><div class="row"><button class="btn" id="dc">Cancel</button><button class="btn pri" id="dr">Reprint</button></div></div>`;$('#app').appendChild(d);
+ d.querySelector('#dc').onclick=()=>d.remove();d.querySelector('#dr').onclick=()=>{d.remove();const my=++run;S.reprinting=1;go('print');toast('Label reprinted · '+tag)}}
+/* ---------- animations ---------- */
+async function startScale(){const my=run,sc=S.scen,num=$('#num'),st=$('#st'),msg=$('#msg'),lo=$('#lLo'),ok=$('#lOk'),hi=$('#lHi');
+ if(!sc)return; /* idle: wait for the user to tap a demo weight */
+ await wait(900);if(my!==run)return;$('#pan').classList.add('dip');$('#sack').classList.add('dip');
+ const end=sc==='ok'?50.012:sc==='low'?49.620:50.420;const seq=sc==='ok'?[31.4,44.8,52.3,49.1,50.6,49.95,50.012]:sc==='low'?[22.5,38.2,44.7,48.9,49.8,49.62,49.62]:[33.1,47.5,53.2,51.9,50.8,50.42,50.42];
+ let cur=0;for(const t of seq){const from=cur,steps=14;for(let i=1;i<=steps;i++){if(my!==run)return;const e=1-Math.pow(1-i/steps,3);cur=from+(t-from)*e;num.textContent=kg(cur);const lamp=cur<RM.lo?0:cur>RM.hi?2:1;lo.classList.toggle('on',false);if(false);await wait(22)}await wait(110)}
+ if(my!==run)return;num.textContent=kg(end);
+ const lamp=end<RM.lo?'lo':end>RM.hi?'hi':'ok';$('#l'+(lamp==='lo'?'Lo':lamp==='hi'?'Hi':'Ok')).classList.add('on');
+ if(lamp==='ok'){num.style.color='var(--ok)';st.className='chip c-ok';st.innerHTML='Stable · saved';msg.textContent='Saved on the scale. Printing the label…';S.net=end;$('#goPrint').disabled=false;$('#chRM').classList.remove('pri');await wait(1100);if(my===run)$('#goPrint').click()}
+ else{num.style.color=lamp==='lo'?'var(--warn)':'var(--bad)';st.className='chip '+(lamp==='lo'?'c-warn':'c-bad');const d=Math.abs(end<RM.lo?RM.lo-end:end-RM.hi);st.innerHTML=(lamp==='lo'?'LOW · add ':'HIGH · remove ')+(d).toFixed(3)+' kg';msg.textContent='Outside 49.900 – 50.100 kg. The scale will not save or print.'}}
+async function startPrint(){const my=run;const led=$('#led');await wait(2300);if(my!==run)return;led&&led.classList.add('off');await wait(900);if(my!==run)return;if(!PB[S.tag])PB[S.tag]={tag:S.tag,rm:RM.code,lot:S.lot,orig:S.net,rem:S.net,exp:'2027-08-31',qc:'Approved',at:new Date()};go('stick',{noHist:1})}
+/* ---------- one at a time: select / skip ---------- */
+let tfBusy=false;
+async function tfGo(cls,fn){if(tfBusy)return;tfBusy=true;const el=$('#tfc');if(el)el.classList.add(cls);const my=run;await wait(cls==='yes'?420:200);tfBusy=false;if(my===run)fn()}
+const tfRow=(o,extra)=>`<div class="tfrow ${extra?'':'tf'}" ${extra?'':'id="tfc"'}><span class="m"><small>${o.code}</small><b>${o.name}</b>${o.sub?`<small>${o.sub}</small>`:''}</span>${o.right||(o.chip?chipH(...o.chip):'')}</div>`;
+/* bulk bags */
+V.d2=()=>{const no=S.batch,l=line(S.line),b=BT[no],use=bagsOf(l.rm).filter(usable),e=b.esc[l.id];
+ const picked=S.sel.map(t=>PB[t]),have=picked.reduce((s,x)=>s+x.rem,0),ok=picked.length&&have>=l.qty,rest=use.filter(x=>!S.sel.includes(x.tag)),cur=rest[S.bi||0];
+ const pk=picked.map(x=>tfRow({code:x.tag+' · Picked',name:'Lot '+x.lot,sub:`Remaining ${kgs(x.rem)}`,right:`<button class="rm" data-a="tfRemove" data-v="${x.tag}" aria-label="Remove bag ${x.tag}"></button>`},1)).join('');
+ let body,bar;
+ if(ok){let left=l.qty;const split=picked.map((x,i)=>{const k=Math.min(x.rem,left);left=+(left-k).toFixed(3);return `${kgs(k)} from bag ${i+1}`}).join(' + ');
+  body=secH(picked.length>1?'Selected bulk bags':'Selected bulk bag','')+pk+noteH('ok','Enough RM picked',split+'.');bar=[btnH(picked.length>2?'Next · scan all bags':picked.length>1?'Next · scan both bags':'Next · scan the bag','pri','dNext')];}
+ else if(cur){const short=l.qty-have-cur.rem;
+  body=secH('Select a bulk bag','Oldest first')+pk+tfRow({code:cur.tag,name:'Lot '+cur.lot,sub:`Remaining ${kgs(cur.rem)} · Exp ${dmy(new Date(cur.exp))}`,chip:['info','Suggested']})+(short>0?noteH('warn',kgs(short)+' short','Select it, then one more bag.'):noteH('ok','Enough for this line',`This bag covers ${kgs(l.qty-have)}.`));
+  bar=[btnH('Skip','','tfSkip'),btnH('Select','pri','tfPick',cur.tag)];}
+ else{body=secH('Select a bulk bag','')+pk+noteH('bad',rest.length?'No bag selected':'Not enough '+RMN[l.rm],rest.length?'You must select a bag to continue.':`${kgs(have)} picked, ${kgs(l.qty)} needed. No other usable bag.`);
+  bar=[rest.length?btnH('See again','','tfAgain'):btnH('Back','','back'),btnH('Raise escalation','dan','dEsc')];}
+ return barH(RMN[l.rm],1)+`<main>${tgt(l,no)}${e?noteH('bad','Blocked – escalated',`Sent to ${e.to} at ${hm(e.at)}. Continue once stock is available.`):''}${body}</main>`+bbarH(bar)};
+X.tfSkip=()=>tfGo('out',()=>{S.bi=(S.bi||0)+1;go('d2',{noHist:1})});
+X.tfPick=(t,v)=>tfGo('yes',()=>{S.sel.push(v);S.bi=0;go('d2',{noHist:1})});
+X.tfRemove=(t,v)=>{S.sel=S.sel.filter(x=>x!==v);S.bi=0;go('d2',{noHist:1})};
+X.tfAgain=()=>{S.bi=0;go('d2',{noHist:1})};
+/* materials */
+const d1All=V.d1;
+V.d1=()=>{const no=S.batch,b=BT[no],n=dispN(no);
+ if((S.d1tab||'steps')!=='steps')return d1All();
+ const pend=BMR.filter(l=>!b.disp[l.id]);
+ if(S.d1all||!pend.length)return d1All().replace('</main>',pend.length?'<button class="link" data-a="tfOne">Show one at a time</button></main>':'</main>');
+ const i=(S.mi||0)%pend.length,l=pend[i],st=dstat(no,l);
+ return barH(no,1)+`<main>${tabsH([['steps','BMR steps'],['bags','Small bags']],'steps','d1Tab')}${scardH({code:no,chip:['info',n+' / 21 dispensed'],name:'Minimalist SPF 50 Sunscreen',f:[['Batch size','2,000 kg'],['Started',dt(b.date)]]})}${secH('Next material','BMR order')}${tfRow({code:`${l.id} · ${l.rm}`,name:RMN[l.rm],sub:'Required '+kgs(l.qty),chip:st==='esc'?['bad','Blocked']:['info','Pending']})}<button class="link" data-a="tfAll">View all steps</button></main>`+bbarH([btnH('Next','pri','tfMPick',l.id)])};
+X.tfMSkip=()=>tfGo('out',()=>{S.mi=(S.mi||0)+1;go('d1',{noHist:1})});
+X.tfMPick=(t,v)=>tfGo('yes',()=>{S.mi=0;X.dLine(t,v)});
+X.tfAll=()=>{S.d1all=1;go('d1',{noHist:1})};
+X.tfOne=()=>{S.d1all=0;go('d1',{noHist:1})};
+/* batch prep steps */
+const p0All=V.p0;
+V.p0=()=>{const html=p0All(),no=S.pb,open=stepTimes(no).filter(s=>s.ticks.length<s.n);
+ if(S.p0all||!open.length)return html.replace('</main>',open.length?'<button class="link" data-a="tfPOne">Show one at a time</button></main>':'</main>');
+ const s=open[(S.si||0)%open.length],X2=stepOf(s.s),top=html.slice(0,html.indexOf('</select></div>')+15);
+ return top+`${secH('Next step',addedN(no)+' / 21 added')}${tfRow({code:`Step ${s.s} · ${X2.eq}`,name:X2.name,sub:s.ticks.length+' / '+s.n+' added',chip:chipS(s)})}<button class="link" data-a="tfPAll">View all steps</button></main>`+bbarH([btnH('Next','pri','tfPPick',s.s)])};
+X.tfPSkip=()=>tfGo('out',()=>{S.si=(S.si||0)+1;go('p0',{noHist:1})});
+X.tfPPick=(t,v)=>tfGo('yes',()=>{S.si=0;X.pStep(t,v)});
+X.tfPAll=()=>{S.p0all=1;go('p0',{noHist:1})};
+X.tfPOne=()=>{S.p0all=0;go('p0',{noHist:1})};
+/* demo stock: bags needed per BMR step - step 1: two, step 2: one, step 4: three, others: two */
+let demoSeq=401;
+function demoSplit(l){if(BT[S.batch].esc[l.id])return;const want=l.step===2?1:l.step===4?3:2,use=bagsOf(l.rm).filter(usable);
+ let have=0,n=0;for(const x of use){if(have>=l.qty)break;have+=x.rem;n++}
+ if(have>=l.qty&&n===want)return;
+ const first=use[0]||bagsOf(l.rm)[0];if(!first)return;
+ use.forEach(x=>x.rem=0);
+ const parts=want===1?[1.2]:want===3?[.4,.35,.45]:[.6,.55];
+ parts.forEach((k,i)=>{const q=+(l.qty*k).toFixed(3),tag=i?'R01'+String(demoSeq++).padStart(7,'0'):first.tag;PB[tag]={...first,tag,lot:i?first.lot+'-'+demoSeq:first.lot,orig:q,rem:q,qc:'Approved',exp:'2027-10-31',at:new Date(+first.at+i*36e5)}})}
+const dLineOpen=X.dLine;
+X.dLine=(t,v)=>{demoSplit(line(v));dLineOpen(t,v)};
+/* ---------- review changes ---------- */
+const mixH=()=>tabsH([['UMS 2.0','UMS 2.0'],['UMS 0.5','UMS 0.5'],['Bright Pharma','Bright Pharma']],S.mix||'UMS 2.0','mixSet');
+X.mixSet=(t,v)=>{S.mix=v;[...t.parentNode.children].forEach(x=>x.classList.toggle('on',x===t))};
+const p0Mix=V.p0;V.p0=()=>p0Mix().replace('</select></div>','</select></div><div class="fld"><label>Mixer</label>'+mixH()+'</div>');
+X.hFilter=(t,v)=>{S.hf=v;go('hist',{noHist:1})};
+X.hSearch=()=>{S.hs=!S.hs;go('hist',{noHist:1});const i=$('#hq');if(i)i.focus()};
+document.addEventListener('input',e=>{if(e.target.id!=='hq')return;const q=e.target.value.toLowerCase();document.querySelectorAll('main .scard.bag').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')});
+/* report download: CSV, columns from the reviewer's sample */
+function rDownload(no){const head=['Time','Machine','Product Name','Batch Number','RM Tag Number','Manufacturing Date','Total Weight (kg)'],mach=S.mix||'UMS 2.0',prod='Minimalist SPF 50 Sunscreen';
+ const rows=no==='B260490'?REC.map((r,i)=>['01/12/2026 '+r[6],mach,prod,no,'R0100002'+String(i+1).padStart(2,'0'),'12/2026',r[5].toFixed(3)]):kids(no).map(c=>[dt(c.at),mach,prod,no,c.tag,'12/2026',c.net.toFixed(3)]);
+ if(!rows.length){toast('No weighings yet in '+no);return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[head,...rows].map(r=>r.map(v=>'"'+v+'"').join(',')).join(String.fromCharCode(13,10))],{type:'text/csv'}));a.download=no+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(no+' report downloaded (CSV)')}
+X.rDl=(t,v)=>rDownload(v);
+X.rPdf=()=>rDownload(S.rb);
+const r0All=V.r0;V.r0=()=>r0All().replace(/<button class="scard [^>]*data-a="rOpen" data-v="(B\d+)">[\s\S]*?<\/button>/g,(m,no)=>`<div class="rwrap">${m}<button class="dl" data-a="rDl" data-v="${no}" aria-label="Download ${no}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg></button></div>`);
+/* material / step: tap the card first, then Next appears */
+X.tfSel=t=>{const on=t.classList.toggle('on');const b=$('#selbar');if(b)b.style.display=on?'':'none'};
+const selFirst=h=>h.includes('id="tfc"')?h.replace('id="tfc"','id="tfc" data-a="tfSel" role="button" tabindex="0"').replace(/<div class="bbar">(?=<button class="btn pri"[^>]*data-a="tf[MP]Pick")/,'<div class="bbar" id="selbar" style="display:none">'):h;
+const d1Sel=V.d1;V.d1=()=>selFirst(d1Sel());
+const p0Sel=V.p0;V.p0=()=>selFirst(p0Sel());
+/* ---------- analytics: box plots | mixer view ---------- */
+function mixerSVG(){
+ const pipe=(d,on)=>`<path d="${d}" class="${on?'pipe on':'pipe'}"/>`+(on?`<path d="${d}" class="flow"/>`:'');
+ const head=(x,y,d,on)=>`<path d="${d==='d'?`M${x-7} ${y-8}L${x} ${y}L${x+7} ${y-8}`:`M${x-8} ${y-7}L${x} ${y}L${x-8} ${y+7}`}" fill="none" stroke="${on?'#9FC2FF':'#6B7285'}" stroke-width="2.5"/>`;
+ const tx=(x,y,t,size=12,col='#F1F3F9',w=400,anc='middle')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${col}" font-weight="${w}" text-anchor="${anc}">${t}</text>`;
+ const tank=(x,n)=>`<rect x="${x+10}" y="528" width="24" height="7" rx="3" fill="#4A5268"/><rect x="${x}" y="533" width="44" height="40" rx="10" fill="#262A38" stroke="#4A5268" stroke-width="2"/><rect x="${x+6}" y="572" width="4" height="9" fill="#4A5268"/><rect x="${x+34}" y="572" width="4" height="9" fill="#4A5268"/>`+tx(x+22,598,'Tank '+n,11,'#8C91A1');
+ const body='M150 128H310V262Q310 306 230 306Q150 306 150 262Z',ly=128+178*.27;
+ return `<svg viewBox="0 0 350 612" width="100%" style="display:block;background:var(--l1);border-radius:16px;flex:none;font-family:inherit" role="img" aria-label="Mixer process: main mixer 73 percent full, lobe pump and homogeniser running">
+ ${pipe('M230 62V112')}${head(230,114,'d')}${pipe('M62 62V148')}${head(62,150,'d')}${pipe('M96 205H122V348H220')}${head(224,348,'r')}
+ <rect x="32" y="158" width="60" height="8" rx="4" fill="#4A5268"/><path d="M36 164H88V226Q88 244 62 244Q36 244 36 226Z" fill="#262A38" stroke="#4A5268" stroke-width="2"/>
+ <rect x="216" y="106" width="28" height="18" rx="4" fill="#3B82C4"/><rect x="142" y="120" width="176" height="12" rx="6" fill="#3B82C4"/>
+ <path d="${body}" fill="#1D3A5C"/><path class="liq" d="M150 ${ly}H310V262Q310 306 230 306Q150 306 150 262Z" fill="#005EFF"/><path d="${body}" fill="none" stroke="#3B82C4" stroke-width="3"/>
+ ${pipe('M230 308V372H96V398',1)}${head(96,400,'d',1)}${pipe('M122 426H206',1)}${head(206,426,'r',1)}${pipe('M286 426H332V176H320',1)}<path d="M324 169L316 176L324 183" fill="none" stroke="#9FC2FF" stroke-width="2.5"/>
+ ${pipe('M164 430V500H67V524')}${pipe('M164 500H283V524')}${pipe('M175 500V524')}<circle cx="164" cy="426" r="5" fill="#9FC2FF"/>
+ <circle cx="96" cy="426" r="24" fill="#1D3A5C" stroke="#005EFF" stroke-width="3"/><path d="M88 414L110 426L88 438Z" fill="#9FC2FF"/>
+ <rect x="210" y="406" width="74" height="40" rx="10" fill="#1D3A5C" stroke="#005EFF" stroke-width="3"/><path d="M222 414V438M234 414V438M246 414V438M258 414V438" stroke="#9FC2FF" stroke-width="3"/><circle cx="276" cy="426" r="6" fill="#9FC2FF"/>
+ <rect x="12" y="12" width="100" height="50" rx="10" fill="#1D202C"/>${tx(62,32,'Wax RMs',12,'#F1F3F9',500)}${tx(62,50,'0 of 9 added',11,'#8C91A1')}
+ <rect x="172" y="12" width="116" height="50" rx="10" fill="#1D202C"/>${tx(230,32,'Mixer RMs',12,'#F1F3F9',500)}${tx(230,50,'5 of 12 added',11,'#32D583',500)}
+ ${tx(230,224,'73%',36,'#fff',600)}${tx(230,246,'1452.71 of 2000 kg batch',11,'#fff')}${tx(230,268,'72 °C · 42 RPM · 0.57 bar',11,'#fff')}
+ ${tx(244,328,'Main Mixer',14,'#F1F3F9',600,'start')}${tx(62,264,'Wax Vessel',12,'#F1F3F9',600)}${tx(62,280,'Empty · 0 °C',11,'#8C91A1')}
+ ${tx(96,466,'Lobe pump',12,'#F1F3F9',600)}${tx(96,482,'● On',11,'#32D583',500)}${tx(247,466,'Homogeniser',12,'#F1F3F9',600)}${tx(247,482,'● 2788 RPM',11,'#32D583',500)}
+ ${tank(45,1)}${tank(153,2)}${tank(261,3)}</svg>`}
+const a0Plots=V.a0;
+V.a0=()=>{const mode=S.amode||'plots',sw=tabsH([['plots','Box plots'],['mixer','Mixer view']],mode,'aMode');
+ if(mode==='plots')return a0Plots().replace('<main>','<main>'+sw);
+ const mx=S.mix||'Bright Pharma';
+ return barH('Batch Analytics',1)+`<main>${sw}<select class="inp" id="mxs" style="flex:none" aria-label="Mixer">${['Bright Pharma','UMS 2.0','UMS 0.5'].map(m=>`<option ${m===mx?'selected':''}>${m}</option>`).join('')}</select>${mixerSVG()}<div class="row2"><span class="hint">Blue: flowing now · Dashed: idle</span><span class="hint">Updated 05:21 pm</span></div></main>`};
+X.aMode=(t,v)=>go('a0',{amode:v,noHist:1});
+document.addEventListener('change',e=>{if(e.target.id==='mxs')S.mix=e.target.value});
+/* ---------- paste the sticker on the bag ---------- */
+V.stick=()=>bar('RM Inward')+`<main><div class="paste" id="paste"><svg class="bag" viewBox="0 0 350 420" aria-hidden="true"><path d="M90 70Q175 52 260 70L274 102Q306 230 292 346Q290 366 266 368L84 368Q60 366 58 346Q44 230 76 102Z" fill="#DDE1EA"/><path d="M90 70Q175 52 260 70L274 102Q175 90 76 102Z" fill="#C3C9D6"/></svg><div class="slotbox"></div><div class="sticker"><div class="bc">${barcode(S.tag)}</div><b>${S.tag}</b></div><div class="press"></div></div><h2 style="text-align:center">Paste the label on the bag</h2><p class="note">${S.tag} · ${RM.name} · ${kg(S.net)} kg</p></main>`+bbarH([btnH(ic('print',20)+'Reprint label','','reprint',S.tag),btnH('Next','pri','stickNext')]);
+/* teaching only: repeats until the user taps Next; nothing is confirmed */
+async function startStick(){const my=run;while(my===run){await wait(3200);if(my!==run)return;const p=$('#paste');if(!p)return;p.replaceWith(p.cloneNode(true))}}
+X.stickNext=()=>go('done',{noHist:1});
+/* ---------- analytics: live view (3D) | analytics ---------- */
+const MX={
+ 'UMS 0.5':{main:{lvl:60,w:'1195.71',r:[['Agitator','56','RPM'],['Temp','54.99','°C'],['Chilled water in','54.14','°C'],['Chilled water out','56.26','°C']],on:['Scraper','Turbine']},side:[['Sidepot A',45,'297.11','64.75','39'],['Sidepot B',40,'281.57','63.05','37']],pumps:[['Lobe pump','On'],['Homogeniser','58 RPM'],['Charging pump','On']]},
+ 'UMS 2.0':{main:{lvl:72,w:'1452.71',r:[['Agitator','42','RPM'],['Temp','72.01','°C'],['Chilled water in','54.14','°C'],['Chilled water out','56.26','°C']],on:['Scraper','Turbine']},side:[['Sidepot A',35,'210.40','66.10','35'],['Sidepot B',25,'150.22','61.80','33']],pumps:[['Lobe pump','On'],['Homogeniser','60 RPM'],['Charging pump','Off']]},
+ 'Bright Pharma':{main:{lvl:73,w:'1452.71',r:[['Agitator','42','RPM'],['Temp','72.01','°C'],['Pressure','0.57','bar']],on:[]},side:[['Wax Vessel',0,'0.00','0.00','0']],pumps:[['Lobe pump','On'],['Homogeniser','2788 RPM']]}};
+const a0Prev=V.a0;
+/* one-screen 3D process view: same layout as the flat diagram, 350 x 580, no scrolling */
+function plant(name,m){
+ const mx=m.main,bp=name==='Bright Pharma';
+ const at=(x,y,w,h,inner,cls)=>`<div class="${cls||''}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px">${inner}</div>`;
+ const label=(x,y,w,t,sub,col)=>at(x,y,w,32,`<b>${t}</b>${sub?`<span style="color:${col||'var(--ok)'}">${sub}</span>`:''}`,'pl-label');
+ const pipe=(d,on)=>`<path d="${d}" class="${on?'pipe on':'pipe'}"/>`+(on?`<path d="${d}" class="flow"/>`:'');
+ const v3=(x,y,w,h,variant,lvl,spin)=>at(x,y,w,h,`<div class="m3d" style="height:${h}px" data-variant="${variant}" data-level="${lvl}" data-spin="${spin}"></div>`);
+ const sides=m.side,two=sides.length>1;
+ const sidePipes=two?pipe('M96 118H122V350H232',sides[0][1]>0)+pipe('M96 262H122',sides[1][1]>0):pipe('M62 48V128')+pipe('M100 190H122V350H232',sides[0][1]>0);
+ const svg=`<svg width="350" height="580" viewBox="0 0 350 580" style="position:absolute;inset:0">${pipe('M235 48V60')}${sidePipes}
+  ${pipe('M235 282V372H96V394',1)}${pipe('M122 420H208',1)}${pipe('M296 420H340V170H322',1)}
+  ${pipe('M164 420V486H67V506')}${pipe('M164 486H283V506')}${pipe('M175 486V506')}</svg>`;
+ const sideHtml=two?sides.map((x,i)=>{const y=i?198:54;return v3(18,y,88,100,2,x[1],x[1]?1:0)+label(2,y+100,120,x[0],`${x[2]} kg · ${x[3]} °C`,'#8C91A1')}).join('')
+  :v3(16,126,92,122,2,sides[0][1],0)+label(2,250,120,sides[0][0],sides[0][1]?sides[0][2]+' kg':'Empty · 0 °C','#8C91A1');
+ return `<div class="plant">${svg}
+ ${two?at(8,2,132,48,'<img src="assets/sidepotb.png" alt=""><div><b>Side pot RMs</b></div>','pl-rm ic'):at(8,2,132,48,'<img src="assets/sidepotb.png" alt=""><div><b>Wax RMs</b><span>0 of 9 added</span></div>','pl-rm ic')}
+ ${at(164,2,142,48,'<img src="assets/sidepota.png" alt=""><div><b>Mixer RMs</b><span style="color:var(--ok)">5 of 12 added</span></div>','pl-rm ic')}
+ ${sideHtml}
+ ${v3(140,54,190,250,1,mx.lvl,1)}
+ ${at(150,176,170,66,`<b>${mx.lvl}%</b><span>${mx.w} of 2000 kg</span><span>${mx.r[1][1]} °C · ${mx.r[0][1]} RPM${bp?' · '+mx.r[2][1]+' bar':''}</span>`,'pl-big')}
+ ${label(240,304,90,'Main Mixer')}
+ ${at(68,394,56,52,'<img src="assets/compressor.svg" alt="">','pl-eq')}${label(48,448,96,'Lobe pump','● '+m.pumps[0][1])}
+ ${at(206,392,92,56,'<img src="assets/motor.png" alt="">','pl-eq')}${label(200,448,108,'Homogeniser','● '+m.pumps[1][1])}
+ ${[1,2,3].map((n,i)=>at(47+i*108,508,40,48,'<img src="assets/tank.png" alt="">','pl-eq')+label(37+i*108,558,60,'Tank '+n)).join('')}
+ </div>`;
+}
+V.a0=()=>{const mode=S.amode==='plots'?'plots':'live',sw=tabsH([['live','Live view'],['plots','Analytics']],mode,'aMode');
+ if(mode==='plots'){const old=S.amode;S.amode='plots';const h=a0Prev();S.amode=old;return h.replace(/<div class="tabs">[\s\S]*?<\/div>/,sw)}
+ const name=MX[S.mix]?S.mix:'Bright Pharma',m=MX[name];
+ return barH('Batch Analytics',1)+`<main class="lv-main-one">${sw}${tabsH([['Bright Pharma','Bright Pharma'],['UMS 2.0','UMS 2.0'],['UMS 0.5','UMS 0.5']],name,'lvMix')}
+ ${plant(name,m)}
+ <div class="row2"><span class="hint">Blue: flowing · Dashed: idle</span><span class="hint">Demo readings</span></div></main>`};
+X.aMode=(t,v)=>go('a0',{amode:v,noHist:1});
+X.lvMix=(t,v)=>go('a0',{mix:v,amode:'live',noHist:1});
+const renderBase=render;render=function(){renderBase();if(S.s==='a0'&&S.amode!=='plots'){window.mountMixers&&window.mountMixers()}else window.disposeMixers&&window.disposeMixers()};
+/* animated "scan this bag": shows which bag, bag slides into the frame, line sweeps, green when read */
+const bagScanH=(tag,name,qty)=>`<div class="whichbag"><svg width="34" height="38" viewBox="0 0 60 68" aria-hidden="true"><path d="M12 8Q30 3 48 8L52 16Q58 40 55 62Q54 66 50 66H10Q6 66 5 62Q2 40 8 16Z" fill="#DDE1EA"/><rect x="16" y="28" width="28" height="18" rx="2" fill="#fff"/><path d="M19 31v12M23 31v12M25 31v12M30 31v12M34 31v12M36 31v12M41 31v12" stroke="#000" stroke-width="1.5"/></svg><div><small>Scan this bag</small><b>${name} · ${qty}</b><small>${tag}</small></div></div>
+<div class="bagcam" id="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+ <div class="mbag"><svg viewBox="0 0 200 230" aria-hidden="true"><path d="M70 20Q100 4 130 20" stroke="#AEB5C4" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M42 30Q100 16 158 30L168 54Q192 140 183 212Q181 226 164 228H36Q19 226 17 212Q8 140 32 54Z" fill="#DDE1EA"/><path d="M42 30Q100 16 158 30L168 54Q100 44 32 54Z" fill="#C3C9D6"/></svg><div class="mlabel">${barcode(tag)}<b>${tag}</b></div></div>
+ <i class="sweep"></i><span class="bagtick">${ic('check',30)}</span><span class="bagcap">Hold the label inside the frame</span></div>`;
+/* fit the 390x844 frame inside any window so the page itself never scrolls */
+function fit(){document.documentElement.style.setProperty('--k',Math.min(1,innerHeight/844,innerWidth/390))}
+addEventListener('resize',fit);fit();
+render();
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<script type="module" src="mixer3d.js"></script>
+</body>
+</html>
